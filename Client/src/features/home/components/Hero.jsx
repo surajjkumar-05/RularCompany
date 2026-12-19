@@ -17,9 +17,10 @@ const Hero = () => {
     <div className="relative bg-gray-900 min-h-[600px] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+          src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1440&q=65"
           alt="Professional working"
           className="w-full h-full object-cover opacity-50"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-gray-900/60 to-gray-900/90" />
       </div>

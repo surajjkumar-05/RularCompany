@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
 const GoogleLoginButton = () => {
+    const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
     const { loginWithGoogle } = useAuth();
     const navigate = useNavigate();
 
@@ -32,18 +33,23 @@ const GoogleLoginButton = () => {
                 </div>
             </div>
 
-            {/* <div className="w-full transition-transform active:scale-[0.98]"> */}
             <div className="w-full flex justify-center h-[44px]">
-                <GoogleLogin
-                    onSuccess={handleSuccess}
-                    onError={handleError}
-                    theme="outline"
-                    shape="pill"
-                    size="large"
-                    width="100%"
-                    text="continue_with"
-                    logo_alignment="center"
-                />
+                {googleClientId ? (
+                    <GoogleLogin
+                        onSuccess={handleSuccess}
+                        onError={handleError}
+                        theme="outline"
+                        shape="pill"
+                        size="large"
+                        width="100%"
+                        text="continue_with"
+                        logo_alignment="center"
+                    />
+                ) : (
+                    <p role="alert" className="text-sm text-red-600">
+                        Google sign-in is not configured. Set VITE_GOOGLE_CLIENT_ID in Client/.env.
+                    </p>
+                )}
             </div>
         </div>
     );

@@ -52,8 +52,16 @@ const registerUser = async (req, res) => {
           message: "Registration successful! Please check your email.",
         });
       } catch (error) {
+        console.error("Registration verification email failed:", {
+          code: error.code,
+          responseCode: error.responseCode,
+          command: error.command,
+          message: error.message,
+        });
         await user.deleteOne();
-        res.status(500).json({ message: "Email could not be sent" });
+        res.status(500).json({
+          message: "Email could not be sent. Check server email settings and logs.",
+        });
       }
     }
   } catch (error) {
@@ -252,6 +260,25 @@ const updateUserProfile = async (req, res) => {
   }
 };
 
+const becomeProvider = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    if (user.role === "user") {
+      user.role = "provider";
+      await user.save();
+    }
+
+    res.json({ _id: user._id, role: user.role });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 // @desc    Forgot Password
 // @route   POST /api/v1/auth/forgot-password
 // @access  Public
@@ -328,4 +355,4 @@ const resetPassword = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, verifyEmail, loginUser, googleLogin, getMe, updateUserProfile, forgotPassword, resetPassword };
+module.exports = { registerUser, verifyEmail, loginUser, googleLogin, getMe, updateUserProfile, becomeProvider, forgotPassword, resetPassword };

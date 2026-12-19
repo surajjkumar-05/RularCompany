@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCategories } from "../../hooks/useCategories";
 import { useCreateService } from "../../hooks/useCreateService";
 import { useAuth } from "../../context/AuthContext";
@@ -23,7 +23,11 @@ const CreateServicePage = () => {
   const navigate = useNavigate();
   const { user, updateUser } = useAuth();
 
-  const { data: categories = [] } = useCategories();
+  const {
+    data: categories = [],
+    isLoading: isCategoriesLoading,
+    isError: isCategoriesError,
+  } = useCategories();
   const createServiceMutation = useCreateService();
 
   const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm();
@@ -129,6 +133,11 @@ const CreateServicePage = () => {
   const onSubmit = (data) => {
     setPhoneError("");
 
+    if (isCategoriesError || categories.length === 0) {
+      toast.error("No service categories are available. Please ask an admin to seed categories.");
+      return;
+    }
+
     if (needsPhoneInput && (!phoneNumber || phoneNumber.trim().length < 8)) {
       setPhoneError("A valid mobile number is required so customers can contact you.");
       return;
@@ -174,6 +183,23 @@ const CreateServicePage = () => {
       }
     });
   };
+
+  if (user?.role !== "provider" && user?.role !== "admin") {
+    return (
+      <div className="mx-auto max-w-2xl rounded-2xl border border-blue-100 bg-blue-50 p-8 text-center">
+        <h1 className="text-2xl font-bold text-gray-900">Provider access required</h1>
+        <p className="mt-2 text-gray-600">
+          Your account is currently set up as a customer. Enable provider access in Settings before posting a service.
+        </p>
+        <Link
+          to="/dashboard/settings"
+          className="mt-6 inline-flex rounded-xl bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700"
+        >
+          Go to Settings
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-5xl mx-auto px-6 lg:px-8 py-12">
@@ -258,14 +284,25 @@ const CreateServicePage = () => {
               <div className="relative">
                 <select
                   {...register("category", { required: "Category is required" })}
+                  disabled={isCategoriesLoading || isCategoriesError || categories.length === 0}
                   className="w-full px-4 py-3 rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none bg-gray-50/30 focus:bg-white appearance-none"
                 >
-                  <option value="">Select a category...</option>
+                  <option value="">
+                    {isCategoriesLoading ? "Loading categories..." : "Select a category..."}
+                  </option>
                   {categories.map((cat) => (
                     <option key={cat._id} value={cat._id}>{cat.name}</option>
                   ))}
                 </select>
               </div>
+              {isCategoriesError && (
+                <p className="text-sm text-red-600">Could not load categories. Please refresh and try again.</p>
+              )}
+              {!isCategoriesLoading && !isCategoriesError && categories.length === 0 && (
+                <p className="text-sm text-red-600">
+                  No categories are configured yet. An admin must run the category seed command before services can be posted.
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">

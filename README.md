@@ -123,6 +123,16 @@ GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
 ```
 
+Replace the Cloudinary placeholders with values from your Cloudinary account. Service posting uploads images to Cloudinary, so these credentials must be valid; restart the backend after updating `Server/.env`.
+
+Initialize the default service categories (required before providers can post services):
+
+```bash
+npm run seed
+```
+
+This adds any missing default categories without deleting existing ones.
+
 Start the backend server:
 
 ```bash
@@ -146,6 +156,8 @@ Create a `.env` file in the `Client` folder:
 VITE_API_URL=http://localhost:8080/api/v1
 VITE_GOOGLE_CLIENT_ID=your_google_client_id
 ```
+
+For Google sign-in, use the same Web OAuth client ID in both the client and server environment files. In Google Cloud Console, add `http://localhost:5173` and the exact deployed frontend origin under **Authorized JavaScript origins** for that OAuth client. If the OAuth consent screen is in Testing, add the Google account you're using under **Test users**.
 
 Start the frontend development server:
 
@@ -223,6 +235,7 @@ Servify/
 | POST | `/api/v1/auth/register` | Register a new user | ❌ |
 | POST | `/api/v1/auth/login` | Login with email & password | ❌ |
 | POST | `/api/v1/auth/google` | Google OAuth login/register | ❌ |
+| POST | `/api/v1/auth/become-provider` | Enable provider access for the signed-in user | ✅ |
 | POST | `/api/v1/auth/logout` | Logout user | ✅ |
 | GET | `/api/v1/auth/verify-email` | Verify email address | ❌ |
 | POST | `/api/v1/auth/refresh` | Refresh access token | ✅ |
@@ -262,8 +275,6 @@ Servify/
 |--------|----------|-------------|---------------|
 | GET | `/api/v1/users/profile` | Get user profile | ✅ |
 | PUT | `/api/v1/users/profile` | Update user profile | ✅ |
-| POST | `/api/v1/users/become-provider` | Upgrade to provider account | ✅ |
-
 ### Review Routes
 
 | Method | Endpoint | Description | Auth Required |

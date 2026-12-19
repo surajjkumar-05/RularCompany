@@ -26,7 +26,7 @@ const LoginForm = () => {
   const onSubmit = async (data) => {
     try {
       await login(data);
-      toast.success("Welcome back to Servify!");
+      toast.success("Welcome back to Rular Company!");
       navigate("/");
     } catch (error) {
       // setError("root", { 

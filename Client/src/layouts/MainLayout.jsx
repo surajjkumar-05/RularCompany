@@ -17,7 +17,7 @@ const MainLayout = () => {
         <div className="flex-1 flex flex-col min-w-0">
            
           <div className="md:hidden bg-white border-b border-gray-200 p-4 flex items-center justify-between sticky top-0 z-30">
-             <div className="font-bold text-lg text-gray-900">Servify Dashboard</div>
+             <div className="font-bold text-lg text-gray-900">Rular Company Dashboard</div>
              <button 
                onClick={() => setIsSidebarOpen(true)}
                className="p-2 bg-gray-100 rounded-lg text-gray-600 hover:bg-gray-200 transition"

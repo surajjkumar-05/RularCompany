@@ -1,30 +1,21 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
-import AuthLayout from "./layouts/AuthLayout";
 import MainLayout from "./layouts/MainLayout";
-import LoginPage from "./pages/auth/LoginPage";
-import RegisterPage from "./pages/auth/RegisterPage";
-import HomePage from "./pages/home/HomePage";
-import ServiceDetailsPage from "./pages/services/ServiceDetailsPage";
-import DashboardPage from "./pages/dashboard/DashboardPage";
-import MyServicesPage from "./pages/dashboard/MyServicesPage";
-import CreateServicePage from "./pages/dashboard/CreateServicePage";
-import MyBookingsPage from "./pages/dashboard/MyBookingsPage";
-import SettingsPage from "./pages/dashboard/SettingsPage";
-import ServicesPage from "./pages/services/ServicesPage";
-import EditServicePage from "./pages/dashboard/EditServicePage";
+const LoginPage = lazy(() => import("./pages/auth/LoginPage"));
+const RegisterPage = lazy(() => import("./pages/auth/RegisterPage"));
+const AuthLayout = lazy(() => import("./layouts/AuthLayout"));
+const HomePage = lazy(() => import("./pages/home/HomePage"));
+const ServiceDetailsPage = lazy(() => import("./pages/services/ServiceDetailsPage"));
+const DashboardPage = lazy(() => import("./pages/dashboard/DashboardPage"));
+const MyServicesPage = lazy(() => import("./pages/dashboard/MyServicesPage"));
+const CreateServicePage = lazy(() => import("./pages/dashboard/CreateServicePage"));
+const MyBookingsPage = lazy(() => import("./pages/dashboard/MyBookingsPage"));
+const SettingsPage = lazy(() => import("./pages/dashboard/SettingsPage"));
+const ServicesPage = lazy(() => import("./pages/services/ServicesPage"));
+const EditServicePage = lazy(() => import("./pages/dashboard/EditServicePage"));
 import ProtectedRoute from "./components/ProtectedRoute";
-import ForgotPasswordPage from "./pages/auth/ForgotPasswordPage";
-import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
-
-const NotFound = () => {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh' }}>
-      <h1 style={{ fontSize: '3rem', fontWeight: 'bold' }}>404</h1>
-      <p style={{ fontSize: '1.5rem' }}>Oops! The page you are looking for does not exist.</p>
-      <a href="/" style={{ marginTop: '1rem', color: 'blue', textDecoration: 'underline' }}>Go back Home</a>
-    </div>
-  );
-};
+const ForgotPasswordPage = lazy(() => import("./pages/auth/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("./pages/auth/ResetPasswordPage"));
 
 const router = createBrowserRouter([
   {
@@ -98,7 +89,13 @@ const router = createBrowserRouter([
   },
   {
     path: "*",
-    element: <NotFound />,
+    element: (
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100vh" }}>
+        <h1 style={{ fontSize: "3rem", fontWeight: "bold" }}>404</h1>
+        <p style={{ fontSize: "1.5rem" }}>Oops! The page you are looking for does not exist.</p>
+        <a href="/" style={{ marginTop: "1rem", color: "blue", textDecoration: "underline" }}>Go back Home</a>
+      </div>
+    ),
   },
 ]);
 

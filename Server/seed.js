@@ -5,16 +5,7 @@ const Category = require("./models/categoryModel");
 // 1. Load env variables
 dotenv.config();
 
-// 2. Connect to Database
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log("🌱 DB Connected for Seeding..."))
-  .catch((err) => {
-    console.error(err);
-    process.exit(1);
-  });
-
-// 3. The Master List of Categories
+// The default categories available to service providers.
 const rawCategories = [
   { 
     name: "Plumbing", 
@@ -52,24 +43,29 @@ const rawCategories = [
 
 const importData = async () => {
   try {
-    // A. Clean up old data
-    await Category.deleteMany();
-    console.log("🗑️  Old Categories Removed!");
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("Connected to database for seeding.");
 
-    // B. Manually generate slugs (Since insertMany skips the pre-save hook)
     const categoriesWithSlugs = rawCategories.map((cat) => ({
       ...cat,
-      slug: cat.name.toLowerCase().split(" ").join("-"), // Manually creating slug
+      slug: cat.name.toLowerCase().split(" ").join("-"),
     }));
 
-    // C. Insert
-    await Category.insertMany(categoriesWithSlugs);
-    console.log("✅ All Categories Added Successfully!");
-
-    process.exit();
+    await Category.bulkWrite(
+      categoriesWithSlugs.map((category) => ({
+        updateOne: {
+          filter: { name: category.name },
+          update: { $setOnInsert: category },
+          upsert: true,
+        },
+      }))
+    );
+    console.log("Default categories are available.");
   } catch (error) {
     console.error(`❌ Error: ${error.message}`);
-    process.exit(1);
+    process.exitCode = 1;
+  } finally {
+    await mongoose.disconnect();
   }
 };
 

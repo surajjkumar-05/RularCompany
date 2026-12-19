@@ -1,24 +1,28 @@
-const nodemiler = require("nodemailer");
+const nodemailer = require("nodemailer");
 
 const sendEmail = async (options) => {
-    //transporter
-    const transporter = nodemiler.createTransport({
+    const user = process.env.EMAIL_USER?.trim();
+    const pass = process.env.EMAIL_PASS?.replace(/\s+/g, "");
+
+    if (!user || !pass) {
+        throw new Error("EMAIL_USER and EMAIL_PASS must be configured in Server/.env.");
+    }
+
+    const transporter = nodemailer.createTransport({
         service: "gmail",
         auth: {
-            user: process.env.EMAIL_USER,
-            pass: process.env.EMAIL_PASS,
+            user,
+            pass,
         },
-    })
+    });
 
-    //emial options
     const mailOptions = {
-        from: `Servify Team <${process.env.EMAIL_USER}>`,
+        from: `Servify Team <${user}>`,
         to: options.email,
         subject: options.subject,
         html: options.message,
     };
 
-    //send the mail
     await transporter.sendMail(mailOptions);
 };
 

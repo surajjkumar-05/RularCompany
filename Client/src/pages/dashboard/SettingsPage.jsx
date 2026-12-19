@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { useAuth } from "../../context/AuthContext";
 import { useUpdateProfile } from "../../hooks/useUpdateProfile";
+import { useBecomeProvider } from "../../hooks/useBecomeProvider";
 import { User, Mail, Lock, Camera, Save, Loader2, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
@@ -8,6 +9,7 @@ import toast from "react-hot-toast";
 const SettingsPage = () => {
   const { user } = useAuth();
   const updateProfileMutation = useUpdateProfile();
+  const becomeProviderMutation = useBecomeProvider();
 
   const { register, handleSubmit, reset, watch, formState: { isDirty, errors } } = useForm();
 
@@ -69,6 +71,26 @@ const SettingsPage = () => {
         <h1 className="text-3xl font-bold text-gray-900">Account Settings</h1>
         <p className="text-gray-500 mt-2">Manage your profile and security preferences.</p>
       </div>
+
+      {user?.role === "user" && (
+        <div className="mb-8 rounded-2xl border border-blue-100 bg-blue-50 p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-bold text-gray-900">Want to offer services?</h2>
+            <p className="mt-1 text-sm text-gray-600">Enable provider access to publish and manage your services.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => becomeProviderMutation.mutate(undefined, {
+              onSuccess: () => toast.success("Provider access enabled. You can now post services."),
+              onError: (error) => toast.error(error.response?.data?.message || "Could not enable provider access."),
+            })}
+            disabled={becomeProviderMutation.isPending}
+            className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {becomeProviderMutation.isPending ? "Enabling..." : "Become a Provider"}
+          </button>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 

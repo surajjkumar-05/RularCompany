@@ -27,7 +27,7 @@ const HomePage = () => {
           <div className="flex lg:flex-1">
             <Link to="/" className="-m-1.5 p-1.5 flex items-center gap-2 group">
               <span className="text-xl md:text-2xl font-bold text-white tracking-tight drop-shadow-md">
-                Servify
+                Rular Company
               </span>
             </Link>
           </div>

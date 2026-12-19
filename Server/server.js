@@ -2,6 +2,7 @@ require("dotenv").config();
 const cors = require("cors");
 const express = require("express");
 const cookieParser = require("cookie-parser");
+const mongoose = require("mongoose");
 const connectDB = require("./config/db");
 
 const mongoSanitize = require("express-mongo-sanitize");
@@ -46,6 +47,13 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 
+app.use("/api", (req, res, next) => {
+  if (mongoose.connection.readyState === 0 || mongoose.connection.readyState === 3) {
+    return res.status(503).json({ message: "Database unavailable" });
+  }
+  next();
+});
+
 //routes
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/categories", categoryRoutes);
@@ -56,6 +64,15 @@ app.use("/api/v1/reviews", reviewRoutes);
 // app.use("/", testRoutes);
 
 app.use((err, req, res, next) => {
+  if (err.http_code === 401 && /^Unknown API key\b/.test(err.message || "")) {
+    console.error(
+      "Cloudinary rejected the configured API key. Check CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET."
+    );
+    return res.status(503).json({
+      message: "Image uploads are unavailable. Configure valid Cloudinary credentials in Server/.env and restart the server.",
+    });
+  }
+
   console.log("--------------------------------");
   console.log("GLOBAL ERROR CAUGHT:");
   console.log(err.stack);

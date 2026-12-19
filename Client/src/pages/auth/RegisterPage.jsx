@@ -14,13 +14,13 @@ const RegisterPage = () => {
   });
 
   const currentRole = watch("role");
-  const password = watch("password");
+  const password= watch("password");
 
   const onSubmit = async (data) => {
     try {
-      const { confirmPassword, ...registerData } = data;
+      const { name, email, password, role } = data;
 
-      await apiClient.post("/auth/register", registerData);
+      await apiClient.post("/auth/register", { name, email, password, role });
 
       toast.success("Account created! Please check your email to verify.", {
         duration: 5000,
@@ -50,7 +50,7 @@ const RegisterPage = () => {
           <Link to="/" className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-blue-600 mb-6 transition-colors">
             <ArrowLeft size={16} className="mr-2" /> Back to Home
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Join Servify</h1>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Join Rular Company</h1>
           <p className="text-gray-500 mt-2 text-sm">Create an account to get started.</p>
         </div>
 
@@ -128,9 +128,11 @@ const RegisterPage = () => {
               <input
                 {...register("password", {
                   required: "Password is required",
-                  minLength: { value: 6, message: "Must be at least 6 characters" }
+                  minLength: { value: 6, message: "Must be at least 6 characters" },
+                  deps: "confirmPassword",
                 })}
                 type="password"
+                autoComplete="new-password"
                 placeholder="••••••••"
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-gray-50/50 focus:bg-white"
               />
@@ -147,12 +149,10 @@ const RegisterPage = () => {
               <input
                 {...register("confirmPassword", {
                   required: "Please confirm your password",
-                  validate: (val) => {
-                    if (!val) { return "Please confirm your password"; }
-                    if (watch("password") !== val) { return "Passwords do not match"; }
-                  }
+                  validate: (value) => value === password || "Passwords do not match",
                 })}
                 type="password"
+                autoComplete="new-password"
                 placeholder="••••••••"
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-gray-50/50 focus:bg-white"
               />

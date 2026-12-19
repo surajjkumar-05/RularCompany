@@ -38,7 +38,7 @@ const Sidebar = ({ isOpen, onClose }) => {
  
         <div className="p-6 border-b border-gray-100 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2">
-            <span className="text-xl font-bold text-gray-900 tracking-tight">Servify</span>
+            <span className="text-xl font-bold text-gray-900 tracking-tight">Rular Company</span>
           </Link> 
           <button onClick={onClose} className="md:hidden text-gray-500 hover:text-gray-900">
             <X size={24} />

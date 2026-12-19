@@ -10,7 +10,8 @@ const {
   verifyEmail,
   googleLogin,
   forgotPassword,
-  resetPassword
+  resetPassword,
+  becomeProvider
 } = require("../controllers/authController");
 const { protect } = require("../middleware/authMiddleware");
 const { authLimiter } = require("../middleware/rateLimiter");
@@ -23,6 +24,7 @@ router.get("/verify/:token", verifyEmail);
 router.get("/me", protect, getMe);
 
 router.put("/profile", protect, upload.single("profileImage"), updateUserProfile);
+router.post("/become-provider", protect, becomeProvider);
 
 router.post("/forgot-password",authLimiter, forgotPassword);
 router.put("/reset-password/:token",authLimiter, resetPassword);

@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="space-y-6">
           <div className="flex items-center gap-2">
             {/* <div className="h-8 w-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">S</div> */}
-            <span className="text-2xl font-bold text-white tracking-tight">Servify</span>
+            <span className="text-2xl font-bold text-white tracking-tight">Rular Company</span>
           </div>
           <p className="text-sm text-gray-400 leading-relaxed">
             The trusted marketplace for connecting with top-rated professionals. 
@@ -52,22 +52,22 @@ const Footer = () => {
           <ul className="space-y-4 text-sm">
             <li className="flex items-start gap-3">
               <MapPin size={18} className="text-blue-500 mt-0.5" />
-              <span>1st Cross Market Street, Gokul Road<br />Hubli, Karnataka, India 580028</span>
+              <span> new ashok nagar street metro station<br />ashok nagar, New Delhi, India 110018</span>
             </li>
             <li className="flex items-center gap-3">
               <Phone size={18} className="text-blue-500" />
-              <span>+91 98765 *3210</span>
+              <span>+91 82****4198</span>
             </li>
             <li className="flex items-center gap-3">
               <Mail size={18} className="text-blue-500" />
-              <span>support@servify.com</span>
+              <span>support@rularcompany.com</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
-        <p>&copy; {new Date().getFullYear()} Servify Inc. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} Rular Company Private Limited. All rights reserved.</p>
       </div>
     </footer>
   );

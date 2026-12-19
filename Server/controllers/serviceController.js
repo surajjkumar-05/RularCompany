@@ -60,7 +60,7 @@ const createService = async (req, res) => {
 // @access  Public
 const getAllServices = async (req, res) => {
   try {
-    const { keyword, category, minPrice, maxPrice, sort, lat, lng, radius } = req.query;
+    const { keyword, category, minPrice, maxPrice, sort, lat, lng, radius, limit: limitParam } = req.query;
 
     const keywordFilter = keyword
       ? {
@@ -111,6 +111,11 @@ const getAllServices = async (req, res) => {
       .populate("category", "name slug")
       .populate("provider", "name email profileImage")
       .populate("reviews");
+
+    const requestedLimit = Number.parseInt(limitParam, 10);
+    if (Number.isFinite(requestedLimit) && requestedLimit > 0) {
+      query = query.limit(Math.min(requestedLimit, 50));
+    }
 
     if (Object.keys(sortOption).length > 0) {
       query = query.sort(sortOption);

@@ -23,7 +23,7 @@ const HowItWorks = () => {
     <section className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold text-gray-900">How Servify Works</h2>
+          <h2 className="text-3xl font-bold text-gray-900">How Rular Company Works</h2>
           <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
             Get your tasks done in three simple steps. We make hiring professionals easy and safe.
           </p>
