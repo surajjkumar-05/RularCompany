@@ -1,11 +1,11 @@
 <<<<<<< HEAD
-# Servify
+# RularCompany
 
-**Servify** is a full-stack service booking platform built with the MERN stack that bridges the gap between professional service providers and customers. Whether you need a plumber, electrician, cleaner, or any other professional service, Servify provides a seamless experience for browsing, comparing, and booking services.
+**RularCompany** is a full-stack service booking platform built with the MERN stack that bridges the gap between professional service providers and customers. Whether you need a plumber, electrician, cleaner, or any other professional service, RularCompany provides a seamless experience for browsing, comparing, and booking services.
 
 The platform features robust role-based access control, real-time booking management, secure authentication with Google OAuth, and an intuitive interface for both service providers and customers.
 
-![Servify Preview](https://i.postimg.cc/SNBHWS9c/Screenshot-2026-02-02-213229.png)
+![RularCompany Preview](c:\Users\DELL\Desktop\画像\Screenshots\Screenshot 2026-12-19 143432.png),(![alt text](<Screenshot 2026-12-19 143455.png>)),(![alt text,](<Screenshot 2026-12-19 143519.png>)),(![alt text](<Screenshot 2026-12-19 143542.png>))
 
 ## Key Features
 
@@ -70,7 +70,7 @@ The platform features robust role-based access control, real-time booking manage
 
 ## Getting Started
 
-Follow these steps to set up Servify locally.
+Follow these steps to set up RularCompany locally.
 
 ### Prerequisites
 
@@ -83,8 +83,8 @@ Ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/darxh/Servify.git
-cd Servify
+git clone https://github.com/surajjkumr-05/RularCompany.git
+cd RularCompany
 ```
 
 ### 2. Backend Setup
@@ -179,7 +179,7 @@ Open your browser and navigate to:
 ## Project Structure
 
 ```
-Servify/
+RularCompany/
 ├── Client/                       # React Frontend (Vite)
 │   ├── public/                   # Static assets
 │   ├── src/
@@ -362,7 +362,7 @@ Contributions make the open-source community an amazing place to learn, inspire,
 
 1. **Fork the Project**
    ```bash
-   git fork https://github.com/darxh/Servify.git
+   git fork https://github.com/surajjkumar-05/RularCompany.git
    ```
 
 2. **Create your Feature Branch**
