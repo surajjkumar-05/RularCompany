@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Servify
 
 **Servify** is a full-stack service booking platform built with the MERN stack that bridges the gap between professional service providers and customers. Whether you need a plumber, electrician, cleaner, or any other professional service, Servify provides a seamless experience for browsing, comparing, and booking services.
@@ -402,3 +403,7 @@ Contributions make the open-source community an amazing place to learn, inspire,
 - [ ] **Loyalty Program** - Rewards system for frequent users
 
 ---
+=======
+# RularCompany
+ Rular Company is an online home services platform that connects customers with trusted local service professionals. It helps users easily find and book services such as plumbing, electrical repairs, home cleaning, appliance repair, painting, and other maintenance services.  
+>>>>>>> 351fe977ec45250f138fada9dddd578b7bc7d6f0
