@@ -84,3 +84,6 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`Server is running at: http://localhost:${PORT}`);
 });
+app.get("/", (req, res) => {
+  res.send("RularCompany Backend is Running Successfully!");
+});
