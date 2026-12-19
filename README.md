@@ -7,7 +7,17 @@
 
 The platform features robust role-based access control, real-time booking management, secure authentication with Google OAuth, and an intuitive interface for both service providers and customers.
 
-!([RularCompany Preview](<Screenshot 2026-12-19 143432.png>)),(![alt text](<Screenshot 2026-12-19 143455.png>)),(![alt text,](<Screenshot 2026-12-19 143519.png>)),(![alt text](<Screenshot 2026-12-19 143542.png>))
+## RularCompany Preview
+
+![RularCompany Preview](./Screenshot%202026-12-19%20143432.png)
+
+![RularCompany Preview](./Screenshot%202026-12-19%20143455.png)
+
+![RularCompany Preview](./Screenshot%202026-12-19%20143519.png)
+
+![RularCompany Preview](./Screenshot%202026-12-19%20143542.png)
+
+## Key Features
 
 ## Key Features
 
