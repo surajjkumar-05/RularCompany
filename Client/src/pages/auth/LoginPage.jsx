@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { Loader2, Mail, Lock, ArrowLeft, CheckCircle, XCircle } from "lucide-react";
 import GoogleLoginButton from "../../features/auth/components/GoogleLoginButton";
 
@@ -8,6 +9,7 @@ const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useAuth();
+  const { t } = useLanguage();
   const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm();
 
   const queryParams = new URLSearchParams(location.search);
@@ -20,7 +22,7 @@ const LoginPage = () => {
       navigate("/");
     } catch (error) {
       setError("root", {
-        message: error.response?.data?.message || "Invalid email or password"
+        message: t(error.response?.data?.message || "Invalid email or password")
       });
     }
   };
@@ -32,24 +34,24 @@ const LoginPage = () => {
         {/* Header */}
         <div className="mb-8">
           <Link to="/" className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-blue-600 mb-6 transition-colors">
-            <ArrowLeft size={16} className="mr-2" /> Back to Home
+            <ArrowLeft size={16} className="mr-2" /> {t("Back to Home")}
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Welcome back</h1>
-          <p className="text-gray-500 mt-2 text-sm">Enter your details to access your account.</p>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">{t("Welcome back")}</h1>
+          <p className="text-gray-500 mt-2 text-sm">{t("Enter your details to access your account.")}</p>
         </div>
 
         {/* verification banners */}
         {isVerified && (
           <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl flex items-center gap-3 text-green-700">
             <CheckCircle size={20} />
-            <p className="text-sm font-medium">Email verified successfully! Please login.</p>
+            <p className="text-sm font-medium">{t("Email verified successfully! Please login.")}</p>
           </div>
         )}
 
         {isError && (
           <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3 text-red-700">
             <XCircle size={20} />
-            <p className="text-sm font-medium">Verification failed. The link may be invalid or expired.</p>
+            <p className="text-sm font-medium">{t("Verification failed. The link may be invalid or expired.")}</p>
           </div>
         )}
 
@@ -58,13 +60,13 @@ const LoginPage = () => {
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-1.5">Email</label>
+            <label className="block text-sm font-bold text-gray-700 mb-1.5">{t("Email")}</label>
             <div className="relative group">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <Mail className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
               </div>
               <input
-                {...register("email", { required: "Email is required" })}
+                {...register("email", { required: t("Email is required") })}
                 type="email"
                 placeholder="you@example.com"
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-gray-50/50 focus:bg-white"
@@ -76,9 +78,9 @@ const LoginPage = () => {
           {/* Password */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-sm font-bold text-gray-700">Password</label>
+              <label className="block text-sm font-bold text-gray-700">{t("Password")}</label>
               <Link to="/auth/forgot-password" className="text-xs font-semibold text-blue-600 hover:underline">
-                Forgot password?
+                {t("Forgot password?")}
               </Link>
             </div>
             <div className="relative group">
@@ -86,7 +88,7 @@ const LoginPage = () => {
                 <Lock className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
               </div>
               <input
-                {...register("password", { required: "Password is required" })}
+                {...register("password", { required: t("Password is required") })}
                 type="password"
                 placeholder="••••••••"
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-gray-50/50 focus:bg-white"
@@ -106,7 +108,7 @@ const LoginPage = () => {
             disabled={isSubmitting}
             className="w-full bg-black text-white font-bold py-3.5 rounded-xl hover:bg-gray-800 transition-all flex items-center justify-center gap-2 shadow-lg shadow-gray-200 disabled:opacity-70 disabled:cursor-not-allowed transform active:scale-[0.98]"
           >
-            {isSubmitting ? <Loader2 className="animate-spin" /> : "Sign In"}
+            {isSubmitting ? <Loader2 className="animate-spin" /> : t("Sign In")}
           </button>
 
           <GoogleLoginButton />
@@ -114,9 +116,9 @@ const LoginPage = () => {
 
 
         <p className="mt-8 text-center text-sm text-gray-600">
-          New to Servify?{" "}
+          {t("New to Servify?")}{" "}
           <Link to="/auth/register" className="font-bold text-blue-600 hover:underline">
-            Create an account
+            {t("Create an account")}
           </Link>
         </p>
 

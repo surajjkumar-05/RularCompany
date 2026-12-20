@@ -4,9 +4,11 @@ import apiClient from "../../lib/axios";
 import { Loader2, Mail, Lock, User, ArrowLeft, Briefcase, ShieldCheck } from "lucide-react";
 import toast, { Toaster } from "react-hot-toast";
 import GoogleLoginButton from "../../features/auth/components/GoogleLoginButton";
+import { useLanguage } from "../../context/LanguageContext";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const { register, handleSubmit, setError, setValue, watch, formState: { errors, isSubmitting } } = useForm({
     defaultValues: {
       role: "user"
@@ -22,7 +24,7 @@ const RegisterPage = () => {
 
       await apiClient.post("/auth/register", { name, email, password, role });
 
-      toast.success("Account created! Please check your email to verify.", {
+      toast.success(t("Account created! Please check your email to verify."), {
         duration: 5000,
         position: "top-center",
       });
@@ -33,9 +35,9 @@ const RegisterPage = () => {
 
     } catch (error) {
       setError("root", {
-        message: error.response?.data?.message || "Registration failed. Try again."
+        message: t(error.response?.data?.message || "Registration failed. Try again.")
       });
-      toast.error(error.response?.data?.message || "Registration failed.");
+      toast.error(t(error.response?.data?.message || "Registration failed."));
     }
   };
 
@@ -48,10 +50,10 @@ const RegisterPage = () => {
         {/* Header */}
         <div className="mb-6">
           <Link to="/" className="inline-flex items-center text-sm font-medium text-gray-500 hover:text-blue-600 mb-6 transition-colors">
-            <ArrowLeft size={16} className="mr-2" /> Back to Home
+            <ArrowLeft size={16} className="mr-2" /> {t("Back to Home")}
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Join Rular Company</h1>
-          <p className="text-gray-500 mt-2 text-sm">Create an account to get started.</p>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">{t("Join Rular Company")}</h1>
+          <p className="text-gray-500 mt-2 text-sm">{t("Create an account to get started.")}</p>
         </div>
 
         {/* Form */}
@@ -67,7 +69,7 @@ const RegisterPage = () => {
                   : "text-gray-500 hover:text-gray-700"
                 }`}
             >
-              <User size={16} /> I want to Hire
+              <User size={16} /> {t("I want to Hire")}
             </button>
             <button
               type="button"
@@ -77,21 +79,21 @@ const RegisterPage = () => {
                   : "text-gray-500 hover:text-gray-700"
                 }`}
             >
-              <Briefcase size={16} /> I want to Work
+              <Briefcase size={16} /> {t("I want to Work")}
             </button>
           </div>
 
           {/* Name */}
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-1.5">Full Name</label>
+            <label className="block text-sm font-bold text-gray-700 mb-1.5">{t("Full Name")}</label>
             <div className="relative group">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <User className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
               </div>
               <input
-                {...register("name", { required: "Name is required" })}
+                {...register("name", { required: t("Name is required") })}
                 type="text"
-                placeholder="John Doe"
+                placeholder={t("John Doe")}
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-gray-50/50 focus:bg-white"
               />
             </div>
@@ -100,15 +102,15 @@ const RegisterPage = () => {
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-1.5">Email</label>
+            <label className="block text-sm font-bold text-gray-700 mb-1.5">{t("Email")}</label>
             <div className="relative group">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <Mail className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
               </div>
               <input
                 {...register("email", {
-                  required: "Email is required",
-                  pattern: { value: /^\S+@\S+$/i, message: "Invalid email format" }
+                  required: t("Email is required"),
+                  pattern: { value: /^\S+@\S+$/i, message: t("Invalid email format") }
                 })}
                 type="email"
                 placeholder="you@example.com"
@@ -120,15 +122,15 @@ const RegisterPage = () => {
 
           {/* Password */}
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-1.5">Password</label>
+            <label className="block text-sm font-bold text-gray-700 mb-1.5">{t("Password")}</label>
             <div className="relative group">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <Lock className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
               </div>
               <input
                 {...register("password", {
-                  required: "Password is required",
-                  minLength: { value: 6, message: "Must be at least 6 characters" },
+                  required: t("Password is required"),
+                  minLength: { value: 6, message: t("Must be at least 6 characters") },
                   deps: "confirmPassword",
                 })}
                 type="password"
@@ -141,15 +143,15 @@ const RegisterPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-1.5">Confirm Password</label>
+            <label className="block text-sm font-bold text-gray-700 mb-1.5">{t("Confirm Password")}</label>
             <div className="relative group">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <ShieldCheck className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
               </div>
               <input
                 {...register("confirmPassword", {
-                  required: "Please confirm your password",
-                  validate: (value) => value === password || "Passwords do not match",
+                  required: t("Please confirm your password"),
+                  validate: (value) => value === password || t("Passwords do not match"),
                 })}
                 type="password"
                 autoComplete="new-password"
@@ -171,16 +173,16 @@ const RegisterPage = () => {
             disabled={isSubmitting}
             className="w-full bg-blue-600 text-white font-bold py-3.5 rounded-xl hover:bg-blue-700 transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-200 disabled:opacity-70 disabled:cursor-not-allowed transform active:scale-[0.98]"
           >
-            {isSubmitting ? <Loader2 className="animate-spin" /> : "Create Account"}
+            {isSubmitting ? <Loader2 className="animate-spin" /> : t("Create Account")}
           </button>
 
           <GoogleLoginButton />
         </form>
 
         <p className="mt-8 text-center text-sm text-gray-600">
-          Already have an account?{" "}
+          {t("Already have an account?")}{" "}
           <Link to="/auth/login" className="font-bold text-blue-600 hover:underline">
-            Sign in
+            {t("Sign in")}
           </Link>
         </p>
 

@@ -11,9 +11,11 @@ import {
 import { Link } from "react-router-dom";
 import { formatINR } from "../../utils/formatCurrency";
 import toast from "react-hot-toast";
+import { useLanguage } from "../../context/LanguageContext";
 
 const MyBookingsPage = () => {
   const { user } = useAuth();
+  const { language, t } = useLanguage();
   const { data: bookings = [], isLoading } = useMyBookings();
   const cancelBookingMutation = useCancelBooking();
   const updateBookingMutation = useUpdateBooking();
@@ -36,8 +38,8 @@ const MyBookingsPage = () => {
             <AlertCircle className="h-6 w-6 text-red-600" />
           </div>
           <div className="pt-1">
-            <h3 className="font-bold text-gray-900 text-lg">Cancel Booking?</h3>
-            <p className="text-sm text-gray-500 mt-1">The provider will be notified. Are you sure you want to proceed?</p>
+            <h3 className="font-bold text-gray-900 text-lg">{t("Cancel Booking?")}</h3>
+            <p className="text-sm text-gray-500 mt-1">{t("The provider will be notified. Are you sure you want to proceed?")}</p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 mt-2">
@@ -45,19 +47,19 @@ const MyBookingsPage = () => {
             onClick={() => toast.dismiss(t.id)}
             className="w-full py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-bold rounded-xl transition-colors"
           >
-            Keep it
+            {t("Keep it")}
           </button>
           <button
             onClick={() => {
               toast.dismiss(t.id);
               cancelBookingMutation.mutate(id, {
-                onSuccess: () => toast.success("Booking cancelled successfully!"),
-                onError: () => toast.error("Failed to cancel booking.")
+                onSuccess: () => toast.success(t("Booking cancelled successfully!")),
+                onError: () => toast.error(t("Failed to cancel booking."))
               });
             }}
             className="w-full py-3 px-4 bg-red-600 hover:bg-red-700 text-white text-sm font-bold rounded-xl transition-colors shadow-lg shadow-red-200"
           >
-            Yes, Cancel
+            {t("Yes, Cancel")}
           </button>
         </div>
       </div>
@@ -70,11 +72,11 @@ const MyBookingsPage = () => {
   const handleStatusUpdate = (id, newStatus) => {
     updateBookingMutation.mutate({ id, status: newStatus }, {
       onSuccess: () => {
-        if (newStatus === "confirmed") toast.success("Job accepted successfully!");
-        if (newStatus === "completed") toast.success("Job marked as completed!");
-        if (newStatus === "cancelled") toast.success("Job rejected.");
+        if (newStatus === "confirmed") toast.success(t("Job accepted successfully!"));
+        if (newStatus === "completed") toast.success(t("Job marked as completed!"));
+        if (newStatus === "cancelled") toast.success(t("Job rejected."));
       },
-      onError: () => toast.error("Failed to update status.")
+      onError: () => toast.error(t("Failed to update status."))
     });
   };
 
@@ -94,7 +96,7 @@ const MyBookingsPage = () => {
     };
     return (
       <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border uppercase tracking-wide ${styles[status] || "bg-gray-100"}`}>
-        {status}
+        {t(status)}
       </span>
     );
   };
@@ -110,8 +112,8 @@ const MyBookingsPage = () => {
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Bookings & Jobs</h1>
-          <p className="text-gray-500 mt-1">Track your service history and upcoming jobs.</p>
+          <h1 className="text-2xl font-bold text-gray-900">{t("Bookings & Jobs")}</h1>
+          <p className="text-gray-500 mt-1">{t("Track your service history and upcoming jobs.")}</p>
         </div>
       </div>
 
@@ -125,7 +127,7 @@ const MyBookingsPage = () => {
               }`}
           >
             <ShoppingBag size={18} />
-            Booked by Me ({customerBookings.length})
+            {t("Booked by Me")} ({customerBookings.length})
           </button>
           <button
             onClick={() => setActiveTab("provider")}
@@ -135,7 +137,7 @@ const MyBookingsPage = () => {
               }`}
           >
             <Briefcase size={18} />
-            Incoming Jobs ({providerBookings.length})
+            {t("Incoming Jobs")} ({providerBookings.length})
           </button>
         </div>
       ) : null}
@@ -147,9 +149,9 @@ const MyBookingsPage = () => {
             <div className="bg-white h-12 w-12 rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
               {activeTab === 'customer' ? <ShoppingBag className="h-6 w-6 text-gray-400" /> : <Briefcase className="h-6 w-6 text-gray-400" />}
             </div>
-            <h3 className="text-sm font-bold text-gray-900">No {activeTab === 'customer' ? 'bookings' : 'jobs'} found</h3>
+            <h3 className="text-sm font-bold text-gray-900">{t(activeTab === "customer" ? "No bookings found" : "No jobs found")}</h3>
             <p className="text-sm text-gray-500 mt-1">
-              {activeTab === 'customer' ? "You haven't booked any services yet." : "No one has booked your services yet."}
+              {t(activeTab === "customer" ? "You haven't booked any services yet." : "No one has booked your services yet.")}
             </p>
           </div>
         ) : (
@@ -185,13 +187,13 @@ const MyBookingsPage = () => {
                       <div className="flex justify-between items-start">
                         <div>
                           <h3 className="text-lg font-bold text-gray-900 line-clamp-1">
-                            {booking.service?.name || "Unknown Service"}
+                            {booking.service?.name || t("Unknown Service")}
                           </h3>
                           <p className="text-sm text-gray-500 flex items-center gap-1 mt-1">
                             {activeTab === 'customer' ? (
-                              <>Provided by <span className="font-semibold text-gray-900">{booking.provider?.name}</span></>
+                              <>{t("Provided by")} <span className="font-semibold text-gray-900">{booking.provider?.name}</span></>
                             ) : (
-                              <>Customer: <span className="font-semibold text-blue-600 flex items-center gap-1"><User size={14} /> {booking.user?.name}</span></>
+                              <>{t("Customer:")} <span className="font-semibold text-blue-600 flex items-center gap-1"><User size={14} /> {booking.user?.name}</span></>
                             )}
                           </p>
                         </div>
@@ -205,11 +207,11 @@ const MyBookingsPage = () => {
                         <div className="flex items-center gap-2">
                           <Calendar size={16} className="text-gray-400 shrink-0" />
                           <span className="font-medium">
-                            {new Date(booking.bookingDate).toLocaleDateString(undefined, {
+                            {new Date(booking.bookingDate).toLocaleDateString(language === "hi" ? "hi-IN" : "en-IN", {
                               month: 'short', day: 'numeric', year: 'numeric'
                             })}
-                            <span className="text-gray-400 mx-1">at</span>
-                            {new Date(booking.bookingDate).toLocaleTimeString([], {
+                            <span className="text-gray-400 mx-1">{t("at")}</span>
+                            {new Date(booking.bookingDate).toLocaleTimeString(language === "hi" ? "hi-IN" : "en-IN", {
                               hour: '2-digit', minute: '2-digit'
                             })}
                           </span>
@@ -217,7 +219,7 @@ const MyBookingsPage = () => {
 
                         <div className="flex items-center gap-2">
                           <Clock size={16} className="text-gray-400 shrink-0" />
-                          <span>{booking.service?.duration || 60} mins</span>
+                          <span>{booking.service?.duration || 60} {t("mins")}</span>
                         </div>
 
                         <div className="flex items-center gap-2 sm:col-span-2">
@@ -233,7 +235,7 @@ const MyBookingsPage = () => {
                               {displayAddress}
                             </a>
                           ) : (
-                            <span className="italic text-gray-400">Location not provided</span>
+                            <span className="italic text-gray-400">{t("Location not provided")}</span>
                           )}
                         </div>
 
@@ -253,7 +255,7 @@ const MyBookingsPage = () => {
                             className="px-4 py-2 bg-blue-50 text-blue-700 text-sm font-bold rounded-lg hover:bg-blue-100 transition flex items-center gap-2 border border-blue-200"
                           >
                             <Phone size={16} />
-                            {activeTab === 'customer' ? 'Call Provider' : 'Call Customer'}
+                            {activeTab === "customer" ? t("Call Provider") : t("Call Customer")}
                           </a>
                         )}
 
@@ -265,7 +267,7 @@ const MyBookingsPage = () => {
                                 disabled={cancelBookingMutation.isPending}
                                 className="px-4 py-2 border border-gray-300 text-red-600 text-sm font-semibold rounded-lg hover:bg-red-50 transition"
                               >
-                                Cancel
+                                {t("Cancel")}
                               </button>
                             )}
 
@@ -274,13 +276,13 @@ const MyBookingsPage = () => {
                                 onClick={() => setReviewModal({ isOpen: true, serviceId: booking.service?._id })}
                                 className="px-4 py-2 bg-gray-900 text-white text-sm font-semibold rounded-lg hover:bg-black transition flex items-center gap-2"
                               >
-                                <MessageSquare size={16} /> Leave Review
+                                <MessageSquare size={16} /> {t("Leave Review")}
                               </button>
                             )}
 
                             {booking.isReviewed && (
                               <span className="text-sm text-green-600 font-bold flex items-center gap-1 bg-green-50 px-3 py-2 rounded-lg border border-green-100">
-                                <CheckCircle size={14} /> Reviewed
+                                <CheckCircle size={14} /> {t("Reviewed")}
                               </span>
                             )}
                           </>
@@ -294,13 +296,13 @@ const MyBookingsPage = () => {
                                   onClick={() => handleStatusUpdate(booking._id, "cancelled")}
                                   className="px-4 py-2 border border-red-200 text-red-600 text-sm font-semibold rounded-lg hover:bg-red-50 flex items-center gap-2"
                                 >
-                                  <XCircle size={16} /> Reject
+                                  <XCircle size={16} /> {t("Reject")}
                                 </button>
                                 <button
                                   onClick={() => handleStatusUpdate(booking._id, "confirmed")}
                                   className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 flex items-center gap-2"
                                 >
-                                  <CheckCircle size={16} /> Accept Job
+                                  <CheckCircle size={16} /> {t("Accept Job")}
                                 </button>
                               </>
                             )}
@@ -309,7 +311,7 @@ const MyBookingsPage = () => {
                                 onClick={() => handleStatusUpdate(booking._id, "completed")}
                                 className="px-4 py-2 bg-green-600 text-white text-sm font-semibold rounded-lg hover:bg-green-700 flex items-center gap-2"
                               >
-                                <CheckCircle size={16} /> Mark Completed
+                                <CheckCircle size={16} /> {t("Mark Completed")}
                               </button>
                             )}
                           </>
@@ -319,7 +321,7 @@ const MyBookingsPage = () => {
                           to={`/services/${booking.service?._id}`}
                           className="px-4 py-2 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg hover:bg-gray-200 transition"
                         >
-                          View Details
+                          {t("View Details")}
                         </Link>
                       </div>
                     </div>

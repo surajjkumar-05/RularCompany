@@ -6,9 +6,11 @@ import { useAuth } from "../../context/AuthContext";
 import { useState } from "react";
 import { formatINR } from "../../utils/formatCurrency";
 import toast from "react-hot-toast";
+import { useLanguage } from "../../context/LanguageContext";
 
 const MyServicesPage = () => {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const { data: services = [], isLoading } = useServices();
   const { mutate: deleteService } = useDeleteService();
 
@@ -29,8 +31,8 @@ const MyServicesPage = () => {
             <Trash2 className="h-6 w-6 text-red-600" />
           </div>
           <div className="pt-1">
-            <h3 className="font-bold text-gray-900 text-lg">Delete Service?</h3>
-            <p className="text-sm text-gray-500 mt-1">This action cannot be undone. Are you sure you want to proceed?</p>
+            <h3 className="font-bold text-gray-900 text-lg">{t("Delete Service?")}</h3>
+            <p className="text-sm text-gray-500 mt-1">{t("This action cannot be undone. Are you sure you want to proceed?")}</p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 mt-2">
@@ -38,19 +40,19 @@ const MyServicesPage = () => {
             onClick={() => toast.dismiss(t.id)}
             className="w-full py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-bold rounded-xl transition-colors"
           >
-            Cancel
+            {t("Cancel")}
           </button>
           <button
             onClick={() => {
               toast.dismiss(t.id);
               deleteService(id, {
-                onSuccess: () => toast.success("Service deleted successfully!"),
-                onError: () => toast.error("Failed to delete service.")
+                onSuccess: () => toast.success(t("Service deleted successfully!")),
+                onError: () => toast.error(t("Failed to delete service."))
               });
             }}
             className="w-full py-3 px-4 bg-red-600 hover:bg-red-700 text-white text-sm font-bold rounded-xl transition-colors shadow-lg shadow-red-200"
           >
-            Yes, Delete
+            {t("Yes, Delete")}
           </button>
         </div>
       </div>
@@ -79,8 +81,8 @@ const MyServicesPage = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">My Services</h1>
-          <p className="text-gray-500 mt-1">Manage the services you offer to clients.</p>
+          <h1 className="text-2xl font-bold text-gray-900">{t("My Services")}</h1>
+          <p className="text-gray-500 mt-1">{t("Manage the services you offer to clients.")}</p>
         </div>
       </div>
 
@@ -95,8 +97,8 @@ const MyServicesPage = () => {
           <div className="h-14 w-14 bg-gray-100 rounded-full flex items-center justify-center group-hover:bg-blue-100 group-hover:text-blue-600 transition-colors mb-4 text-gray-400">
             <Plus size={28} />
           </div>
-          <h3 className="font-bold text-gray-900 group-hover:text-blue-600">Post New Service</h3>
-          <p className="text-sm text-center text-gray-500 mt-1 px-4">Create a new offering to start earning.</p>
+          <h3 className="font-bold text-gray-900 group-hover:text-blue-600">{t("Post New Service")}</h3>
+          <p className="text-sm text-center text-gray-500 mt-1 px-4">{t("Create a new offering to start earning.")}</p>
         </Link>
 
         {/* Service Cards */}
@@ -115,7 +117,7 @@ const MyServicesPage = () => {
               />
               {/* Category Badge */}
               <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-bold text-gray-900 shadow-sm">
-                {service.category?.name || "Service"}
+                {t(service.category?.name || "Service")}
               </div>
 
               {/* Price Tag */}
@@ -133,10 +135,10 @@ const MyServicesPage = () => {
               {/* Stats Row */}
               <div className="flex items-center gap-4 text-xs font-medium text-gray-500 mt-1 mb-4">
                 <span className="bg-green-50 text-green-700 px-2 py-0.5 rounded border border-green-100">
-                  Active
+                  {t("Active")}
                 </span>
                 <span>•</span>
-                <span>{service.duration} mins</span>
+                <span>{service.duration} {t("mins")}</span>
               </div>
 
               {/* Action Buttons */}
@@ -145,14 +147,14 @@ const MyServicesPage = () => {
                   to={`/dashboard/services/edit/${service._id}`}
                   className="flex items-center justify-center gap-2 px-3 py-2 bg-gray-50 text-gray-700 text-sm font-semibold rounded-lg hover:bg-gray-100 transition border border-gray-200"
                 >
-                  <Pencil size={14} /> Edit
+                  <Pencil size={14} /> {t("Edit")}
                 </Link>
 
                 <button
                   onClick={() => handleDelete(service._id)}
                   className="flex items-center justify-center gap-2 px-3 py-2 bg-white text-red-600 text-sm font-semibold rounded-lg hover:bg-red-50 transition border border-gray-200"
                 >
-                  <Trash2 size={14} /> Delete
+                  <Trash2 size={14} /> {t("Delete")}
                 </button>
               </div>
             </div>

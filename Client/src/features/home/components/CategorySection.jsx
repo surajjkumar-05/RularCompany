@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCategories } from "../../../hooks/useCategories";
+import { useLanguage } from "../../../context/LanguageContext";
 import { 
   Wrench, 
   Zap, 
@@ -11,12 +13,16 @@ import {
   Briefcase, 
   LayoutGrid,
   Monitor,
-  Scissors
+  Scissors,
+  ChevronDown,
+  ChevronUp
 } from "lucide-react";
 
 const CategorySection = () => {
   // Fetching categories from backend
   const { data: categories = [], isLoading } = useCategories();
+  const [showAllCategories, setShowAllCategories] = useState(false);
+  const { t } = useLanguage();
 
   // Helper: Auto-select icon based on category name keyword
   const getCategoryDetails = (name) => {
@@ -35,7 +41,7 @@ const CategorySection = () => {
     return { icon: LayoutGrid, color: "text-gray-600", bg: "bg-gray-100" };
   };
 
-  const displayCategories = categories.slice(0, 6);
+  const displayCategories = showAllCategories ? categories : categories.slice(0, 6);
 
   if (isLoading) return (
     <div className="bg-white py-24 sm:py-32">
@@ -56,15 +62,15 @@ const CategorySection = () => {
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Explore Categories
+            {t("Explore Categories")}
           </h2>
           <p className="mt-2 text-lg leading-8 text-gray-600">
-            Select a category to find expert professionals near you.
+            {t("Select a category to find expert professionals near you.")}
           </p>
         </div>
 
         {/* The Grid System */}
-        <div className="mx-auto grid max-w-2xl grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:max-w-none lg:grid-cols-6 lg:gap-x-8">
+        <div id="category-grid" className="mx-auto grid max-w-2xl grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:max-w-none lg:grid-cols-6 lg:gap-x-8">
           {displayCategories.map((cat) => {
             const { icon: Icon, color, bg } = getCategoryDetails(cat.name);
             
@@ -81,7 +87,7 @@ const CategorySection = () => {
                 
                 {/* Category Name */}
                 <h3 className="text-sm font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
-                  {cat.name}
+                  {t(cat.name)}
                 </h3>
               </Link>
             );
@@ -90,10 +96,25 @@ const CategorySection = () => {
           {/* Empty State Fallback */}
           {displayCategories.length === 0 && (
             <div className="col-span-full text-center py-10 text-gray-400 italic bg-gray-50 rounded-xl">
-               No categories found. Please add them in your database.
+               {t("No categories found. Please add them in your database.")}
             </div>
           )}
         </div>
+
+        {categories.length > 6 && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              aria-expanded={showAllCategories}
+              aria-controls="category-grid"
+              onClick={() => setShowAllCategories((showAll) => !showAll)}
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-50 px-6 py-3 font-bold text-blue-600 transition-colors hover:bg-blue-100"
+            >
+              {showAllCategories ? t("Show Less") : t("View All Categories")}
+              {showAllCategories ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+            </button>
+          </div>
+        )}
 
       </div>
     </div>

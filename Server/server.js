@@ -34,13 +34,36 @@ app.use(helmet());
 //   replaceWith: '_',
 // }));
 
-// Server/server.js
+const normalizeOrigin = (origin) => {
+  try {
+    return new URL(origin).origin;
+  } catch {
+    return origin.replace(/\/+$/, "");
+  }
+};
+
+const allowedOrigins = [
+  
+  "http://localhost:5174",
+  process.env.CLIENT_URL,
+  ...(process.env.CORS_ORIGINS || "").split(","),
+].filter(Boolean).map((origin) => normalizeOrigin(origin.trim()));
+
 const corsOptions = {
-  origin: [
-    "http://localhost:5173",
-    "http://localhost:5174",
-    process.env.CLIENT_URL
-  ].filter(Boolean),
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
+      return callback(null, true);
+    }
+
+    try {
+      const hostname = new URL(origin).hostname;
+      if (/^(?:[^.]+\.)*rular-company(?:-[^.]+)*\.vercel\.app$/.test(hostname)) {
+        return callback(null, true);
+      }
+    } catch {}
+
+    callback(new Error("Origin not allowed by CORS"));
+  },
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],

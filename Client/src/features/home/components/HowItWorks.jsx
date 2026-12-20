@@ -1,21 +1,23 @@
 import { Search, CalendarCheck, Smile } from "lucide-react";
+import { useLanguage } from "../../../context/LanguageContext";
 
 const HowItWorks = () => {
+  const { t } = useLanguage();
   const steps = [
     {
       icon: <Search className="h-10 w-10 text-blue-600" />,
-      title: "1. Search & Filter",
-      description: "Browse thousands of verified professionals by category, price, or rating to find your perfect match."
+      title: t("1. Search & Filter"),
+      description: t("Browse thousands of verified professionals by category, price, or rating to find your perfect match.")
     },
     {
       icon: <CalendarCheck className="h-10 w-10 text-blue-600" />,
-      title: "2. Book & Pay",
-      description: "Select a convenient time slot and pay securely through our platform. No hidden fees."
+      title: t("2. Book & Pay"),
+      description: t("Select a convenient time slot and pay securely through our platform. No hidden fees.")
     },
     {
       icon: <Smile className="h-10 w-10 text-blue-600" />,
-      title: "3. Relax & Enjoy",
-      description: "Sit back while the professional handles the work. Release payment only when you're satisfied."
+      title: t("3. Relax & Enjoy"),
+      description: t("Sit back while the professional handles the work. Release payment only when you're satisfied.")
     }
   ];
 
@@ -23,9 +25,9 @@ const HowItWorks = () => {
     <section className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold text-gray-900">How Rular Company Works</h2>
+          <h2 className="text-3xl font-bold text-gray-900">{t("How Rular Company Works")}</h2>
           <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
-            Get your tasks done in three simple steps. We make hiring professionals easy and safe.
+            {t("Get your tasks done in three simple steps. We make hiring professionals easy and safe.")}
           </p>
         </div>
 

@@ -2,12 +2,14 @@ import { useState } from "react";
 import { X, Star } from "lucide-react";
 import { useCreateReview } from "../../../hooks/useCreateReview";
 import toast from "react-hot-toast";
+import { useLanguage } from "../../../context/LanguageContext";
 
 const ReviewModal = ({ isOpen, onClose, serviceId }) => {
   const [rating, setRating] = useState(5); // Default 5 stars
   const [comment, setComment] = useState("");
   
   const createReviewMutation = useCreateReview();
+  const { t } = useLanguage();
 
   if (!isOpen) return null;
 
@@ -18,13 +20,13 @@ const ReviewModal = ({ isOpen, onClose, serviceId }) => {
       { serviceId, rating, comment },
       {
         onSuccess: () => {
-          toast.success("Review submitted successfully!");
+          toast.success(t("Review submitted successfully!"));
           onClose();
           setComment(""); 
           setRating(5);
         },
         onError: (error) => {
-          toast.error(error.response?.data?.message || "Failed to submit review");
+          toast.error(t(error.response?.data?.message || "Failed to submit review"));
         }
       }
     );
@@ -41,11 +43,11 @@ const ReviewModal = ({ isOpen, onClose, serviceId }) => {
           <X className="h-6 w-6" />
         </button>
 
-        <h2 className="text-xl font-bold text-gray-900 mb-4">Rate this Service</h2>
+        <h2 className="text-xl font-bold text-gray-900 mb-4">{t("Rate this Service")}</h2>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-700">Rating</label>
+            <label className="text-sm font-medium text-gray-700">{t("Rating")}</label>
             <div className="flex gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -65,12 +67,12 @@ const ReviewModal = ({ isOpen, onClose, serviceId }) => {
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-700">Your Review</label>
+            <label className="text-sm font-medium text-gray-700">{t("Your Review")}</label>
             <textarea
               rows={4}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              placeholder="Tell us about your experience..."
+              placeholder={t("Tell us about your experience...")}
               className="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none"
               required
             />
@@ -82,14 +84,14 @@ const ReviewModal = ({ isOpen, onClose, serviceId }) => {
               onClick={onClose}
               className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-md hover:bg-gray-200"
             >
-              Cancel
+              {t("Cancel")}
             </button>
             <button
               type="submit"
               disabled={createReviewMutation.isPending}
               className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {createReviewMutation.isPending ? "Submitting..." : "Submit Review"}
+              {createReviewMutation.isPending ? t("Submitting...") : t("Submit Review")}
             </button>
           </div>
         </form>

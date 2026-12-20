@@ -1,6 +1,7 @@
 import { useAuth } from "../../context/AuthContext";
 import { useMyBookings } from "../../hooks/useMyBookings";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../../context/LanguageContext";
 import {
   TrendingUp,
   Calendar,
@@ -13,6 +14,7 @@ import {
 
 const DashboardPage = () => {
   const { user } = useAuth();
+  const { language, t } = useLanguage();
   const { data: bookings = [], isLoading } = useMyBookings();
 
   const isProvider = user?.role === 'provider';
@@ -41,16 +43,16 @@ const DashboardPage = () => {
 
       <div className="flex justify-between items-end">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+          <h1 className="text-3xl font-bold text-gray-900">{t("Dashboard")}</h1>
           <p className="text-gray-500 mt-1">
-            Welcome back, {user?.name.split(" ")[0]}! Here's what's happening.
+            {t("Welcome back,")} {user?.name.split(" ")[0]}! {t("Here's what's happening.")}
           </p>
         </div>
         <Link
           to="/services"
           className="hidden md:flex items-center gap-2 text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors"
         >
-          Find New Services <ArrowRight size={16} />
+          {t("Find New Services")} <ArrowRight size={16} />
         </Link>
       </div>
 
@@ -64,7 +66,7 @@ const DashboardPage = () => {
             {/* {isProvider && <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">+12%</span>} */}
           </div>
           <p className="text-gray-500 text-sm font-medium mb-1">
-            {isProvider ? "Total Earnings" : "Total Spent"}
+            {isProvider ? t("Total Earnings") : t("Total Spent")}
           </p>
           <h3 className="text-3xl font-bold text-gray-900">₹{totalMoney}</h3>
         </div>
@@ -75,7 +77,7 @@ const DashboardPage = () => {
               <Clock size={24} />
             </div>
           </div>
-          <p className="text-gray-500 text-sm font-medium mb-1">Active Jobs</p>
+          <p className="text-gray-500 text-sm font-medium mb-1">{t("Active Jobs")}</p>
           <h3 className="text-3xl font-bold text-gray-900">{activeJobs}</h3>
         </div>
 
@@ -85,7 +87,7 @@ const DashboardPage = () => {
               <CheckCircle size={24} />
             </div>
           </div>
-          <p className="text-gray-500 text-sm font-medium mb-1">Completed</p>
+          <p className="text-gray-500 text-sm font-medium mb-1">{t("Completed")}</p>
           <h3 className="text-3xl font-bold text-gray-900">{completedJobs}</h3>
         </div>
 
@@ -95,16 +97,16 @@ const DashboardPage = () => {
 
         <div className="lg:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
           <div className="p-6 border-b border-gray-50 flex justify-between items-center">
-            <h3 className="font-bold text-lg text-gray-900">Recent Activity</h3>
+            <h3 className="font-bold text-lg text-gray-900">{t("Recent Activity")}</h3>
             <Link to="/dashboard/bookings" className="text-sm font-bold text-blue-600 hover:underline">
-              View All
+              {t("View All")}
             </Link>
           </div>
 
           <div className="divide-y divide-gray-50">
             {recentActivity.length === 0 ? (
               <div className="p-8 text-center text-gray-500">
-                No activity yet. Book a service to get started!
+                {t("No activity yet. Book a service to get started!")}
               </div>
             ) : (
               recentActivity.map((item) => (
@@ -116,7 +118,7 @@ const DashboardPage = () => {
                     <div>
                       <h4 className="font-bold text-gray-900 text-sm">{item.service?.name}</h4>
                       <p className="text-xs text-gray-500 mt-0.5">
-                        {new Date(item.bookingDate).toLocaleDateString()}
+                        {new Date(item.bookingDate).toLocaleDateString(language === "hi" ? "hi-IN" : "en-IN")}
                       </p>
                     </div>
                   </div>
@@ -125,7 +127,7 @@ const DashboardPage = () => {
                     ${item.status === 'completed' ? 'bg-green-50 text-green-700' :
                       item.status === 'cancelled' ? 'bg-red-50 text-red-700' : 'bg-blue-50 text-blue-700'}
                   `}>
-                    {item.status}
+                    {t(item.status)}
                   </span>
                 </div>
               ))
@@ -136,19 +138,19 @@ const DashboardPage = () => {
         <div className="bg-gradient-to-br from-blue-900 to-slate-900 rounded-2xl p-8 text-white relative overflow-hidden flex flex-col justify-between">
           <div className="relative z-10">
             <h3 className="font-bold text-xl mb-2">
-              {isProvider ? "Boost your Earnings" : "Need help today?"}
+              {isProvider ? t("Boost your Earnings") : t("Need help today?")}
             </h3>
             <p className="text-blue-100 text-sm mb-6 leading-relaxed">
               {isProvider
-                ? "Optimize your profile and get more bookings by updating your service details."
-                : "Find verified professionals for cleaning, repair, and more in minutes."}
+                ? t("Optimize your profile and get more bookings by updating your service details.")
+                : t("Find verified professionals for cleaning, repair, and more in minutes.")}
             </p>
 
             <Link
               to={isProvider ? "/dashboard/services" : "/services"}
               className="inline-block bg-white text-blue-900 px-6 py-3 rounded-xl font-bold text-sm hover:bg-blue-50 transition-colors shadow-lg"
             >
-              {isProvider ? "Manage Services" : "Explore Services"}
+              {isProvider ? t("Manage Services") : t("Explore Services")}
             </Link>
           </div>
 

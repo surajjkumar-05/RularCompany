@@ -5,10 +5,12 @@ import { useCreateBooking } from "../../../hooks/useCreateBooking";
 import { formatINR } from "../../../utils/formatCurrency";
 import { X, Calendar, Clock, MapPin, Phone, Loader2, AlertCircle } from "lucide-react";
 import toast from "react-hot-toast";
+import { useLanguage } from "../../../context/LanguageContext";
 
 const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
   const { user, updateUser } = useAuth();
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const createBookingMutation = useCreateBooking();
 
   const [date, setDate] = useState("");
@@ -25,7 +27,7 @@ const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
     setPhoneError("");
 
     if (!user?.phoneNumber && (!phoneNumber || phoneNumber.trim().length < 8)) {
-      setPhoneError("A valid mobile number is required so the provider can contact you.");
+      setPhoneError(t("A valid mobile number is required so the provider can contact you."));
       return;
     }
 
@@ -44,13 +46,13 @@ const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
           updateUser({ ...user, phoneNumber });
         }
 
-        toast.success("Booking confirmed successfully!");
+        toast.success(t("Booking confirmed successfully!"));
         onClose();
         navigate("/dashboard/bookings");
       },
       onError: (error) => {
-        toast.error(error.response?.data?.message || "Failed to create booking.");
-        setPhoneError(error.response?.data?.message || "Failed to create booking.");
+        toast.error(t(error.response?.data?.message || "Failed to create booking."));
+        setPhoneError(t(error.response?.data?.message || "Failed to create booking."));
       }
     });
   };
@@ -64,8 +66,8 @@ const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
 
         <div className="px-6 py-5 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
           <div>
-            <h2 className="text-xl font-bold text-gray-900">Book Service</h2>
-            <p className="text-sm text-gray-500 mt-0.5">Fill in the details to confirm your request.</p>
+            <h2 className="text-xl font-bold text-gray-900">{t("Book Service")}</h2>
+            <p className="text-sm text-gray-500 mt-0.5">{t("Fill in the details to confirm your request.")}</p>
           </div>
           <button
             onClick={onClose}
@@ -79,7 +81,7 @@ const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="block text-sm font-bold text-gray-700">Date</label>
+              <label className="block text-sm font-bold text-gray-700">{t("Date")}</label>
               <div className="relative">
                 <Calendar className="absolute left-3 top-3 h-5 w-5 text-gray-400 pointer-events-none" />
                 <input
@@ -94,7 +96,7 @@ const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-sm font-bold text-gray-700">Time</label>
+              <label className="block text-sm font-bold text-gray-700">{t("Time")}</label>
               <div className="relative">
                 <Clock className="absolute left-3 top-3 h-5 w-5 text-gray-400 pointer-events-none" />
                 <input
@@ -109,13 +111,13 @@ const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-sm font-bold text-gray-700">Service Address</label>
+            <label className="block text-sm font-bold text-gray-700">{t("Service Address")}</label>
             <div className="relative">
               <MapPin className="absolute left-3 top-3 h-5 w-5 text-gray-400 pointer-events-none" />
               <input
                 type="text"
                 required
-                placeholder="Where do you need the service?"
+                placeholder={t("Where do you need the service?")}
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-gray-50 focus:bg-white text-sm"
@@ -128,7 +130,7 @@ const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
               <div className="flex items-start gap-2 text-blue-800">
                 <AlertCircle size={18} className="shrink-0 mt-0.5" />
                 <p className="text-xs font-medium leading-relaxed">
-                  We need your mobile number so the provider can coordinate with you. It will be saved securely to your profile.
+                  {t("We need your mobile number so the provider can coordinate with you. It will be saved securely to your profile.")}
                 </p>
               </div>
 
@@ -149,7 +151,7 @@ const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
 
           <div className="pt-4 border-t border-gray-100 mt-6">
             <div className="flex justify-between items-center mb-4">
-              <span className="text-sm font-bold text-gray-700">Total Price</span>
+              <span className="text-sm font-bold text-gray-700">{t("Total Price")}</span>
               <span className="text-xl font-black text-gray-900">{formatINR(price)}</span>
             </div>
 
@@ -159,9 +161,9 @@ const BookingModal = ({ isOpen, onClose, serviceId, price }) => {
               className="w-full bg-black text-white py-3.5 rounded-xl font-bold text-sm hover:bg-gray-800 transition-all shadow-lg flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {createBookingMutation.isPending ? (
-                <><Loader2 className="animate-spin" size={18} /> Processing...</>
+                <><Loader2 className="animate-spin" size={18} /> {t("Processing...")}</>
               ) : (
-                "Confirm Booking"
+                t("Confirm Booking")
               )}
             </button>
           </div>

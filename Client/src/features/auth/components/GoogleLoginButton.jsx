@@ -2,24 +2,28 @@ import { GoogleLogin } from "@react-oauth/google";
 import { useAuth } from "../../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { useLanguage } from "../../../context/LanguageContext";
 
 const GoogleLoginButton = () => {
     const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
     const { loginWithGoogle } = useAuth();
     const navigate = useNavigate();
+    const { language, t } = useLanguage();
 
     const handleSuccess = async (credentialResponse) => {
         try {
             await loginWithGoogle(credentialResponse.credential);
-            toast.success("Successfully logged in with Google!");
+            toast.success(t("Successfully logged in with Google!"));
             navigate("/");
         } catch (error) {
-            toast.error(error.response?.data?.message || "Google Login Failed");
+            toast.error(error.response?.data?.message || t("Google Login Failed"));
         }
     };
 
     const handleError = () => {
-        toast.error("Google Sign-In failed. Please try again.");
+        toast.error(
+            `${t("Google blocked sign-in for")} ${window.location.origin}. ${t("Add this exact origin to Google OAuth Authorized JavaScript origins.")}`
+        );
     };
 
     return (
@@ -29,7 +33,7 @@ const GoogleLoginButton = () => {
                     <div className="w-full border-t border-gray-200"></div>
                 </div>
                 <div className="relative flex justify-center text-sm">
-                    <span className="px-4 bg-white text-gray-500 font-medium">Or continue with</span>
+                    <span className="px-4 bg-white text-gray-500 font-medium">{t("Or continue with")}</span>
                 </div>
             </div>
 
@@ -41,13 +45,13 @@ const GoogleLoginButton = () => {
                         theme="outline"
                         shape="pill"
                         size="large"
-                        width="100%"
+                        locale={language === "hi" ? "hi" : "en"}
                         text="continue_with"
                         logo_alignment="center"
                     />
                 ) : (
                     <p role="alert" className="text-sm text-red-600">
-                        Google sign-in is not configured. Set VITE_GOOGLE_CLIENT_ID in Client/.env.
+                        {t("Google sign-in is not configured. Set VITE_GOOGLE_CLIENT_ID in Client/.env.")}
                     </p>
                 )}
             </div>

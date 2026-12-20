@@ -6,9 +6,11 @@ import Footer from "../../features/home/components/Footer";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { LayoutDashboard, LogIn, UserPlus, LogOut } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 const HomePage = () => {
   const { isAuthenticated, logout } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -41,7 +43,7 @@ const HomePage = () => {
                   p-2.5 md:px-6 md:py-2.5 text-sm" 
                 >
                   <LayoutDashboard size={18} />
-                  <span className="hidden md:inline">Dashboard</span>
+                  <span className="hidden md:inline">{t("Dashboard")}</span>
                 </Link>
                 
                 <button
@@ -50,7 +52,7 @@ const HomePage = () => {
                   p-2.5 md:px-4 md:py-2.5 text-sm"
                 >
                   <LogOut size={18} />
-                  <span className="hidden md:inline">Logout</span>
+                  <span className="hidden md:inline">{t("Logout")}</span>
                 </button>
               </>
             ) : (
@@ -60,15 +62,15 @@ const HomePage = () => {
                   className="hidden md:flex items-center gap-2 text-sm font-semibold leading-6 text-white hover:text-blue-200 transition-colors px-4 py-2"
                 >
                   <LogIn size={18} />
-                  Log in
+                  {t("Log in")}
                 </Link>
                 <Link
                   to="/auth/register"
                   className="flex items-center gap-2 bg-white text-blue-900 hover:bg-gray-100 px-4 py-2 md:px-6 md:py-2.5 rounded-full text-sm font-semibold transition-all shadow-lg transform hover:-translate-y-0.5"
                 >
                   <UserPlus size={18} />
-                  <span className="md:hidden">Join</span>
-                  <span className="hidden md:inline">Sign up</span>
+                  <span className="md:hidden">{t("Join")}</span>
+                  <span className="hidden md:inline">{t("Sign up")}</span>
                 </Link>
               </>
             )}
@@ -87,18 +89,17 @@ const HomePage = () => {
            
            <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Ready to simplify your life?
+              {t("Ready to simplify your life?")}
             </h2>
             <p className="text-blue-100 mb-10 text-lg max-w-2xl mx-auto">
-              Join thousands of people who trust Servify for their daily needs. 
-              Secure, fast, and professional.
+              {t("Join thousands of people who trust Servify for their daily needs. Secure, fast, and professional.")}
             </p>
             {!isAuthenticated && (
               <Link 
                 to="/auth/register"
                 className="inline-flex items-center justify-center bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-500 transition-all shadow-xl hover:shadow-blue-600/20"
               >
-                Get Started for Free
+                {t("Get Started for Free")}
               </Link>
             )}
           </div>

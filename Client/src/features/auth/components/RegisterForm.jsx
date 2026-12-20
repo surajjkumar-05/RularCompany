@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Link, useNavigate } from "react-router-dom";
 import apiClient from "../../../lib/axios"; 
+import { useLanguage } from "../../../context/LanguageContext";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -15,6 +16,7 @@ const registerSchema = z.object({
 
 const RegisterForm = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const {
     register,
@@ -55,7 +57,7 @@ const RegisterForm = () => {
               {...register("name")}
               className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6"
             />
-            {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>}
+            {errors.name && <p className="mt-1 text-sm text-red-600">{t(errors.name.message)}</p>}
           </div>
         </div>
 
@@ -70,7 +72,7 @@ const RegisterForm = () => {
               {...register("email")}
               className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6"
             />
-            {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>}
+            {errors.email && <p className="mt-1 text-sm text-red-600">{t(errors.email.message)}</p>}
           </div>
         </div>
 
@@ -85,13 +87,13 @@ const RegisterForm = () => {
               {...register("password")}
               className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6"
             />
-            {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>}
+            {errors.password && <p className="mt-1 text-sm text-red-600">{t(errors.password.message)}</p>}
           </div>
         </div>
 
         <div>
           <label htmlFor="role" className="block text-sm font-medium leading-6 text-gray-900">
-            I want to...
+            {t("I want to...")}
           </label>
           <div className="mt-2">
             <select
@@ -99,16 +101,16 @@ const RegisterForm = () => {
               {...register("role")}
               className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6"
             >
-              <option value="user">Book Services (Customer)</option>
-              <option value="provider">Offer Services (Provider)</option>
+              <option value="user">{t("Book Services (Customer)")}</option>
+              <option value="provider">{t("Offer Services (Provider)")}</option>
             </select>
-            {errors.role && <p className="mt-1 text-sm text-red-600">{errors.role.message}</p>}
+            {errors.role && <p className="mt-1 text-sm text-red-600">{t(errors.role.message)}</p>}
           </div>
         </div>
 
         {errors.root && (
           <div className="rounded-md bg-red-50 p-4">
-            <div className="text-sm text-red-700">{errors.root.message}</div>
+            <div className="text-sm text-red-700">{t(errors.root.message)}</div>
           </div>
         )}
 
@@ -118,15 +120,15 @@ const RegisterForm = () => {
             disabled={isSubmitting}
             className="flex w-full justify-center rounded-md bg-blue-600 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:bg-blue-300"
           >
-            {isSubmitting ? "Creating account..." : "Create account"}
+            {isSubmitting ? t("Creating account...") : t("Create account")}
           </button>
         </div>
       </form>
 
       <p className="mt-10 text-center text-sm text-gray-500">
-        Already have an account?{" "}
+        {t("Already have an account?")}{" "}
         <Link to="/auth/login" className="font-semibold leading-6 text-blue-600 hover:text-blue-500">
-          Sign in here
+          {t("Sign in here")}
         </Link>
       </p>
     </div>

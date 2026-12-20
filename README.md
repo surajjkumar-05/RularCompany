@@ -355,13 +355,17 @@ npm test
 1. Set environment variables in hosting platform
 2. Ensure MongoDB Atlas is configured
 3. Deploy from GitHub repository
-4. Update `CLIENT_URL` to production frontend URL
+4. Set `CLIENT_URL=https://rular-company.vercel.app` (without a trailing slash)
+5. Set `CORS_ORIGINS` to the production frontend URL when using multiple frontend origins
+6. Set `GOOGLE_CLIENT_ID` to the same Google Web OAuth client ID used by the frontend
 
 ### Frontend Deployment (Vercel, Netlify)
-1. Set `VITE_API_URL` to production backend URL
-2. Build the project: `npm run build`
-3. Deploy the `dist` folder
-4. Configure redirects for SPA routing
+1. Set `VITE_API_URL=https://rularcompany.onrender.com/api/v1`
+2. Set `VITE_GOOGLE_CLIENT_ID` to the same Google Web OAuth client ID configured in the backend
+3. Add the Vercel origin to the Google OAuth client's Authorized JavaScript origins
+4. Build the project: `npm run build`
+5. Deploy the `dist` folder
+6. Configure redirects for SPA routing
 
 ---
 -->

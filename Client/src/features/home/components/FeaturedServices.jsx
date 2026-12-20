@@ -2,8 +2,10 @@ import { Link } from "react-router-dom";
 import { useServices } from "../../../hooks/useServices";
 import { MapPin, Clock, Star, ArrowRight } from "lucide-react";
 import { formatINR } from "../../../utils/formatCurrency";
+import { useLanguage } from "../../../context/LanguageContext";
 
 const FeaturedServices = () => {
+  const { t } = useLanguage();
   const { data: services, isLoading, isError } = useServices({ sort: "newest", limit: 3 }); 
 
   const featuredServices = services?.slice(0, 3) || []; 
@@ -28,10 +30,10 @@ const FeaturedServices = () => {
         
         <div className="text-center mb-14">
           <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
-            Featured Services
+            {t("Featured Services")}
           </h2>
           <p className="text-gray-500 mt-3 text-lg max-w-2xl mx-auto">
-            Top-rated professionals in your area.
+            {t("Top-rated professionals in your area.")}
           </p>
         </div>
 
@@ -57,13 +59,13 @@ const FeaturedServices = () => {
               <div className="p-6 flex flex-col flex-grow">
                 <div className="flex items-start justify-between mb-4">
                    <span className="text-xs uppercase tracking-wider font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">
-                     {service.category?.name || "General"}
+                     {t(service.category?.name || "General")}
                    </span>
                    <div className="flex items-center gap-1.5 text-xs font-bold text-gray-700 bg-gray-100 px-2 py-1 rounded-md">
                      <Star size={12} className="fill-orange-400 text-orange-400" /> 
                      {service.reviews?.length > 0 
                        ? (service.reviews.reduce((acc, rev) => acc + rev.rating, 0) / service.reviews.length).toFixed(1) 
-                       : "New"}
+                       : t("New")}
                    </div>
                 </div>
 
@@ -84,7 +86,7 @@ const FeaturedServices = () => {
                    </div>
                    <div className="flex items-center gap-1.5">
                       <Clock size={16} className="text-gray-400" />
-                      <span>{service.duration} mins</span>
+                      <span>{service.duration} {t("mins")}</span>
                    </div>
                 </div>
               </div>
@@ -97,7 +99,7 @@ const FeaturedServices = () => {
              to="/services" 
              className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-100 transition-colors"
            >
-              View All Services <ArrowRight size={20} />
+              {t("View All Services")} <ArrowRight size={20} />
            </Link>
         </div>
       </div>

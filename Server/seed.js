@@ -38,7 +38,27 @@ const rawCategories = [
   { 
     name: "Appliance Repair", 
     image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1000&auto=format&fit=crop" 
-  }
+  },
+  { name: "Tractor Repair & Servicing" },
+  { name: "Borewell Drilling & Repair" },
+  { name: "Motor Pump Repair" },
+  { name: "Submersible Pump Installation" },
+  { name: "Solar Panel Installation" },
+  { name: "Inverter & Battery Services" },
+  { name: "Water Tank Installation" },
+  { name: "Water Purifier Services" },
+  { name: "Septic Tank Cleaning" },
+  { name: "Drainage & Sewer Cleaning" },
+  { name: "Roof Repair & Construction" },
+  { name: "House Construction" },
+  { name: "Masonry & Brickwork" },
+  { name: "Tile & Flooring Work" },
+  { name: "Bathroom Construction" },
+  { name: "Kitchen Construction" },
+  { name: "Welding & Fabrication" },
+  { name: "Iron Gate & Grill Work" },
+  { name: "Hand Pump Repair" },
+  { name: "Agricultural Equipment Repair" }
 ];
 
 const importData = async () => {
@@ -48,7 +68,10 @@ const importData = async () => {
 
     const categoriesWithSlugs = rawCategories.map((cat) => ({
       ...cat,
-      slug: cat.name.toLowerCase().split(" ").join("-"),
+      slug: cat.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, ""),
     }));
 
     await Category.bulkWrite(

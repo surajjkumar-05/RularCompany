@@ -106,6 +106,14 @@ const verifyEmail = async (req, res) => {
 const googleLogin = async (req, res) => {
   try {
     const { token } = req.body;
+    if (!process.env.GOOGLE_CLIENT_ID) {
+      return res.status(503).json({
+        message: "Google sign-in is not configured on the server.",
+      });
+    }
+    if (!token) {
+      return res.status(400).json({ message: "Google credential is missing." });
+    }
 
     const ticket = await client.verifyIdToken({
       idToken: token,
@@ -158,7 +166,12 @@ const googleLogin = async (req, res) => {
     }
 
   } catch (error) {
-    res.status(400).json({ message: "Backend Error: " + error.message });
+    const message = error.message || "Google sign-in verification failed.";
+    res.status(400).json({
+      message: message.includes("audience")
+        ? "Google OAuth client ID mismatch. Check GOOGLE_CLIENT_ID on the server and VITE_GOOGLE_CLIENT_ID in the client."
+        : `Google sign-in verification failed: ${message}`,
+    });
   }
 };
 

@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Search, RotateCcw, Filter, MapPin, Loader2, X } from "lucide-react";
 import { useCategories } from "../../../hooks/useCategories";
 import toast from "react-hot-toast";
+import { useLanguage } from "../../../context/LanguageContext";
 
 const ServiceFilter = ({ filters, setFilters, onClose }) => {
   const { data: categories } = useCategories();
+  const { t } = useLanguage();
 
   const [locationLoading, setLocationLoading] = useState(false);
 
@@ -28,7 +30,7 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
 
   const detectLocation = () => {
     if (!navigator.geolocation) {
-      toast.error("Geolocation is not supported by your browser");
+      toast.error(t("Geolocation is not supported by your browser."));
       return;
     }
 
@@ -47,7 +49,7 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
       },
       (error) => {
         console.error(error);
-        toast.error("Could not get your location. Please allow location permissions.");
+        toast.error(t("Could not get your location. Please allow location permissions."));
         setLocationLoading(false);
       }
     );
@@ -62,22 +64,22 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
 
       <div className="flex items-center justify-between lg:hidden mb-4">
         <h3 className="font-bold text-gray-900 flex items-center gap-2">
-          <Filter size={20} /> Filters
+          <Filter size={20} /> {t("Filters")}
         </h3>
         {onClose && (
           <button onClick={onClose} className="text-sm text-blue-600 font-semibold">
-            Done
+            {t("Done")}
           </button>
         )}
       </div>
 
       <div>
-        <label className="block text-sm font-bold text-gray-900 mb-2">Location</label>
+        <label className="block text-sm font-bold text-gray-900 mb-2">{t("Location")}</label>
         {filters.lat && filters.lng ? (
           <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-xl">
             <div className="flex items-center gap-2 text-green-700 text-sm font-semibold">
               <MapPin size={16} />
-              <span>Nearby (within 50km)</span>
+              <span>{t("Nearby (within 50km)")}</span>
             </div>
             <button onClick={clearLocation} className="text-green-700 hover:bg-green-100 p-1 rounded-md transition-colors">
               <X size={16} />
@@ -90,14 +92,14 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
             className="w-full flex items-center justify-center gap-2 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl transition-colors disabled:opacity-70"
           >
             {locationLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <MapPin className="w-4 h-4" />}
-            Find Services Near Me
+            {t("Find Services Near Me")}
           </button>
         )}
       </div>
 
       {/* Search Keyword */}
       <div>
-        <label className="block text-sm font-bold text-gray-900 mb-2">Search</label>
+        <label className="block text-sm font-bold text-gray-900 mb-2">{t("Search")}</label>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
           <input
@@ -105,7 +107,7 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
             name="keyword"
             value={filters.keyword}
             onChange={handleChange}
-            placeholder="e.g. Cleaning, Repair..."
+            placeholder={t("e.g. Cleaning, Repair...")}
             className="w-full pl-9 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
           />
         </div>
@@ -113,17 +115,17 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
 
       {/* Category */}
       <div>
-        <label className="block text-sm font-bold text-gray-900 mb-2">Category</label>
+        <label className="block text-sm font-bold text-gray-900 mb-2">{t("Category")}</label>
         <select
           name="category"
           value={filters.category}
           onChange={handleChange}
           className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all appearance-none cursor-pointer"
         >
-          <option value="">All Categories</option>
+          <option value="">{t("All Categories")}</option>
           {categories?.map((cat) => (
             <option key={cat._id} value={cat._id}>
-              {cat.name}
+              {t(cat.name)}
             </option>
           ))}
         </select>
@@ -131,7 +133,7 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
 
       {/* Price Range */}
       <div>
-        <label className="block text-sm font-bold text-gray-900 mb-2">Price Range</label>
+        <label className="block text-sm font-bold text-gray-900 mb-2">{t("Price Range")}</label>
         <div className="grid grid-cols-2 gap-3">
           <div className="relative">
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">$</span>
@@ -140,7 +142,7 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
               name="minPrice"
               value={filters.minPrice}
               onChange={handleChange}
-              placeholder="Min"
+              placeholder={t("Min")}
               className="w-full pl-6 pr-2 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
             />
           </div>
@@ -151,7 +153,7 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
               name="maxPrice"
               value={filters.maxPrice}
               onChange={handleChange}
-              placeholder="Max"
+              placeholder={t("Max")}
               className="w-full pl-6 pr-2 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
             />
           </div>
@@ -160,7 +162,7 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
 
       {/* Sorting */}
       <div>
-        <label className="block text-sm font-bold text-gray-900 mb-2">Sort By</label>
+        <label className="block text-sm font-bold text-gray-900 mb-2">{t("Sort By")}</label>
         <select
           name="sort"
           value={filters.sort}
@@ -168,12 +170,12 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
           disabled={filters.lat && filters.lng} // Disable manual sort if Location is active
           className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <option value="newest">Newest First</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">{t("Newest First")}</option>
+          <option value="price-asc">{t("Price: Low to High")}</option>
+          <option value="price-desc">{t("Price: High to Low")}</option>
         </select>
         {filters.lat && filters.lng && (
-          <p className="text-xs text-gray-500 mt-2">Sorting disabled: Results are currently sorted by distance.</p>
+          <p className="text-xs text-gray-500 mt-2">{t("Sorting disabled: Results are currently sorted by distance.")}</p>
         )}
       </div>
 
@@ -184,7 +186,7 @@ const ServiceFilter = ({ filters, setFilters, onClose }) => {
         onClick={clearFilters}
         className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors"
       >
-        <RotateCcw size={16} /> Reset Filters
+        <RotateCcw size={16} /> {t("Reset Filters")}
       </button>
 
     </div>

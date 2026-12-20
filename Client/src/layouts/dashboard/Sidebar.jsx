@@ -4,9 +4,11 @@ import {
   LayoutDashboard, CalendarCheck, Briefcase, Settings,
   LogOut, PlusCircle, User, Home, X
 } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
  
 const Sidebar = ({ isOpen, onClose }) => {
   const { user, logout } = useAuth();
+  const { t } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -46,21 +48,21 @@ const Sidebar = ({ isOpen, onClose }) => {
         </div>
  
         <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
-          <p className="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-2">Overview</p>
-          <Link to="/" className={linkClass("/")} onClick={onClose}><Home size={20} /><span>Home</span></Link>
-          <Link to="/dashboard" className={linkClass("/dashboard")} onClick={onClose}><LayoutDashboard size={20} /><span>Dashboard</span></Link>
-          <Link to="/dashboard/bookings" className={linkClass("/dashboard/bookings")} onClick={onClose}><CalendarCheck size={20} /><span>My Bookings</span></Link>
+          <p className="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-2">{t("Overview")}</p>
+          <Link to="/" className={linkClass("/")} onClick={onClose}><Home size={20} /><span>{t("Home")}</span></Link>
+          <Link to="/dashboard" className={linkClass("/dashboard")} onClick={onClose}><LayoutDashboard size={20} /><span>{t("Dashboard")}</span></Link>
+          <Link to="/dashboard/bookings" className={linkClass("/dashboard/bookings")} onClick={onClose}><CalendarCheck size={20} /><span>{t("My Bookings")}</span></Link>
 
           {(user?.role === "provider" || user?.role === "admin") && (
             <>
-              <p className="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-6">Provider Tools</p>
-              <Link to="/dashboard/services" className={linkClass("/dashboard/services")} onClick={onClose}><Briefcase size={20} /><span>My Services</span></Link>
-              <Link to="/dashboard/services/new" className={linkClass("/dashboard/services/new")} onClick={onClose}><PlusCircle size={20} /><span>Post Service</span></Link>
+              <p className="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-6">{t("Provider Tools")}</p>
+              <Link to="/dashboard/services" className={linkClass("/dashboard/services")} onClick={onClose}><Briefcase size={20} /><span>{t("My Services")}</span></Link>
+              <Link to="/dashboard/services/new" className={linkClass("/dashboard/services/new")} onClick={onClose}><PlusCircle size={20} /><span>{t("Post Service")}</span></Link>
             </>
           )}
 
-          <p className="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-6">Account</p>
-          <Link to="/dashboard/settings" className={linkClass("/dashboard/settings")} onClick={onClose}><Settings size={20} /><span>Settings</span></Link>
+          <p className="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-6">{t("Account")}</p>
+          <Link to="/dashboard/settings" className={linkClass("/dashboard/settings")} onClick={onClose}><Settings size={20} /><span>{t("Settings")}</span></Link>
         </nav>
  
         <div className="p-4 border-t border-gray-100">
@@ -70,7 +72,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-gray-900 truncate">{user?.name}</p>
-              <p className="text-xs text-gray-500 truncate capitalize">{user?.role}</p>
+              <p className="text-xs text-gray-500 truncate capitalize">{t(user?.role)}</p>
             </div>
             <button onClick={handleLogout} className="p-2 text-gray-400 hover:text-red-500 hover:bg-white rounded-lg transition-colors"><LogOut size={18} /></button>
           </div>

@@ -8,11 +8,13 @@ import {
   Star, MapPin, Share2, Heart, Grid,
   Shield, CheckCircle, User, ArrowLeft 
 } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 const ServiceDetailsPage = () => {
   const { id } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate(); 
+  const { language, t } = useLanguage();
 
   const { data: service, isLoading, isError } = useService(id);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
@@ -33,7 +35,7 @@ const ServiceDetailsPage = () => {
 
   const averageRating = totalReviews > 0
     ? (reviews.reduce((acc, review) => acc + review.rating, 0) / totalReviews).toFixed(1)
-    : "New";
+    : t("New");
 
   const getImageSpanClass = (index, total) => {
     if (total === 1) return "col-span-4 row-span-2";
@@ -54,13 +56,13 @@ const ServiceDetailsPage = () => {
   );
 
   if (isError || !service) return (
-    <div className="text-center py-20 text-red-500">Error loading service details.</div>
+    <div className="text-center py-20 text-red-500">{t("Error loading service details.")}</div>
   );
 
   const isProvider = user?._id === service.provider?._id;
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-IN', {
+    return new Date(dateString).toLocaleDateString(language === "hi" ? "hi-IN" : "en-IN", {
       year: 'numeric',
       month: 'long',
     });
@@ -76,7 +78,7 @@ const ServiceDetailsPage = () => {
           onClick={() => navigate(-1)}
           className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-blue-600 mb-6 transition-colors"
         >
-          <ArrowLeft size={18} /> Back to Home
+          <ArrowLeft size={18} /> {t("Back to Home")}
         </button>
 
         <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6">
@@ -90,13 +92,13 @@ const ServiceDetailsPage = () => {
                 <span className="text-black font-semibold">{averageRating}</span>
                 {totalReviews > 0 && (
                   <span className="underline cursor-pointer">
-                    · {totalReviews} reviews
+                    · {totalReviews} {t("reviews")}
                   </span>
                 )}
               </div>
               <span className="hidden sm:inline text-gray-300">•</span>
               <span className="text-gray-800 underline">
-                {service.category?.name}
+                {t(service.category?.name || "General")}
               </span>
                
               {service.address && (
@@ -136,7 +138,7 @@ const ServiceDetailsPage = () => {
               >
                 <img
                   src={img}
-                  alt={`Gallery ${index}`}
+                  alt={`${t("Gallery")} ${index}`}
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-700 ease-in-out hover:brightness-95"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
@@ -146,7 +148,7 @@ const ServiceDetailsPage = () => {
 
           <button className="absolute bottom-6 right-6 bg-white border border-gray-900/10 px-4 py-2 rounded-lg text-sm font-semibold shadow-md hover:bg-gray-50 flex items-center gap-2 transition transform active:scale-95">
             <Grid className="h-4 w-4" />
-            {allImages.length > 5 ? `Show all ${allImages.length} photos` : "Show all photos"}
+            {allImages.length > 5 ? `${t("Show all")} ${allImages.length} ${t("photos")}` : t("Show all photos")}
           </button>
         </div>
       </div>
@@ -161,10 +163,10 @@ const ServiceDetailsPage = () => {
           <div className="flex justify-between items-start pb-8 border-b border-gray-200">
             <div>
               <h2 className="text-xl font-bold text-gray-900 mb-1">
-                Hosted by {service.provider?.name}
+                {t("Hosted by")} {service.provider?.name}
               </h2>
               <p className="text-gray-500 text-sm mb-2">
-                Verified Professional · {service.duration} min duration
+                {t("Verified Professional")} · {service.duration} {t("min duration")}
               </p>
               {service.provider?.bio && (
                 <p className="text-gray-600 text-sm italic max-w-md line-clamp-2">
@@ -183,7 +185,7 @@ const ServiceDetailsPage = () => {
               ) : (
                 <img
                   src={`https://ui-avatars.com/api/?name=${service.provider?.name}&background=000&color=fff&font-size=0.35`}
-                  alt="Host"
+                  alt={t("Host")}
                   className="w-full h-full object-cover"
                 />
               )}
@@ -195,22 +197,22 @@ const ServiceDetailsPage = () => {
             <div className="flex items-start gap-4">
               <Shield className="h-6 w-6 text-gray-900 mt-1 shrink-0" />
               <div>
-                <h3 className="font-semibold text-gray-900">Secure Payment</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">Your money is held safely until the service is completed to your satisfaction.</p>
+                <h3 className="font-semibold text-gray-900">{t("Secure Payment")}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{t("Your money is held safely until the service is completed to your satisfaction.")}</p>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <CheckCircle className="h-6 w-6 text-gray-900 mt-1 shrink-0" />
               <div>
-                <h3 className="font-semibold text-gray-900">Verified Professional</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">Identity and skills have been verified by the Servify team.</p>
+                <h3 className="font-semibold text-gray-900">{t("Verified Professional")}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{t("Identity and skills have been verified by the Servify team.")}</p>
               </div>
             </div>
           </div>
 
           {/* Description */}
           <div className="py-8 border-b border-gray-200">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">About this service</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-4">{t("About this service")}</h3>
             <div className="text-gray-700 leading-relaxed whitespace-pre-line text-lg">
               {service.description}
             </div>
@@ -220,12 +222,12 @@ const ServiceDetailsPage = () => {
           <div className="py-10">
             <h3 className="text-xl font-bold text-gray-900 mb-8 flex items-center gap-2">
               <Star className="h-5 w-5 fill-black" />
-              {averageRating} · {totalReviews} Reviews
+              {averageRating} · {totalReviews} {t("Reviews")}
             </h3>
 
             {totalReviews === 0 ? (
               <div className="bg-gray-50 rounded-xl p-8 text-center border border-gray-100">
-                <p className="text-gray-500">No reviews yet. Be the first to book and review!</p>
+                <p className="text-gray-500">{t("No reviews yet. Be the first to book and review!")}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
@@ -291,22 +293,22 @@ const ServiceDetailsPage = () => {
               <div className="border border-gray-300 rounded-xl mb-6 overflow-hidden">
                 <div className="flex border-b border-gray-300">
                   <div className="w-1/2 p-3 border-r border-gray-300">
-                    <label className="block text-[10px] font-extrabold uppercase text-gray-700 tracking-wider">Duration</label>
-                    <span className="text-sm text-gray-900">{service.duration} mins</span>
+                    <label className="block text-[10px] font-extrabold uppercase text-gray-700 tracking-wider">{t("Duration")}</label>
+                    <span className="text-sm text-gray-900">{service.duration} {t("mins")}</span>
                   </div>
                   <div className="w-1/2 p-3">
-                    <label className="block text-[10px] font-extrabold uppercase text-gray-700 tracking-wider">Type</label>
-                    <span className="text-sm text-gray-900 truncate block">{service.category?.name}</span>
+                    <label className="block text-[10px] font-extrabold uppercase text-gray-700 tracking-wider">{t("Type")}</label>
+                    <span className="text-sm text-gray-900 truncate block">{t(service.category?.name || "General")}</span>
                   </div>
                 </div>
                 <div className={`p-3 bg-gray-50/50 ${service.address ? 'border-b border-gray-300' : ''}`}>
-                  <label className="block text-[10px] font-extrabold uppercase text-gray-700 tracking-wider">Provider</label>
+                  <label className="block text-[10px] font-extrabold uppercase text-gray-700 tracking-wider">{t("Provider")}</label>
                   <span className="text-sm text-gray-900">{service.provider?.name}</span>
                 </div>
                 {service.address && (
                   <div className="p-3 bg-white">
                     <label className="block text-[10px] font-extrabold uppercase text-gray-700 tracking-wider flex items-center gap-1">
-                      <MapPin size={10} /> Location
+                      <MapPin size={10} /> {t("Location")}
                     </label>
                     <span className="text-sm text-gray-900 truncate block" title={service.address}>
                       {service.address}
@@ -321,35 +323,35 @@ const ServiceDetailsPage = () => {
                   to={`/dashboard/services/edit/${service._id}`}
                   className="w-full block text-center bg-black text-white py-3.5 rounded-lg font-bold hover:bg-gray-800 transition shadow-lg"
                 >
-                  Edit Service
+                  {t("Edit Service")}
                 </Link>
               ) : !user ? (
                 <button
                   onClick={() => navigate("/auth/login")}
                   className="w-full bg-black text-white py-3.5 rounded-lg font-bold text-lg hover:bg-gray-800 transition shadow-lg transform active:scale-[0.98]"
                 >
-                  Log in to Book
+                  {t("Log in to Book")}
                 </button>
               ) : (
                 <button
                   onClick={() => setIsBookingModalOpen(true)}
                   className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-3.5 rounded-lg font-bold text-lg hover:from-blue-700 hover:to-blue-800 transition shadow-lg transform active:scale-[0.98]"
                 >
-                  Book Now
+                  {t("Book Now")}
                 </button>
               )}
 
               <div className="mt-4 text-center">
-                <p className="text-xs text-gray-500">You won't be charged yet</p>
+                <p className="text-xs text-gray-500">{t("You won't be charged yet")}</p>
               </div>
 
               {/* <div className="mt-6 space-y-3 pt-6 border-t border-gray-100 text-sm text-gray-600">
                 <div className="flex justify-between">
-                  <span className="underline decoration-gray-300">Service Fee</span>
+                  <span className="underline decoration-gray-300">{t("Service Fee")}</span>
                   <span>{formatINR(service.price)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="underline decoration-gray-300">Platform Fee</span>
+                  <span className="underline decoration-gray-300">{t("Platform Fee")}</span>
                   <span>{formatINR(platformFee)}</span>
                 </div>
                 <div className="flex justify-between font-bold text-gray-900 text-base pt-4 border-t border-gray-200">
@@ -366,15 +368,15 @@ const ServiceDetailsPage = () => {
                 <div className="flex justify-between items-center">
                   <span className="underline decoration-gray-300">Platform Fee</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-green-700 bg-green-100 px-1.5 py-0.5 rounded">Waived</span>
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-green-700 bg-green-100 px-1.5 py-0.5 rounded">{t("Waived")}</span>
                     <span className="line-through text-gray-400">{formatINR(platformFee)}</span>
                   </div>
                 </div>
 
                 <div className="flex justify-between items-end font-bold text-gray-900 pt-4 border-t border-gray-200">
                   <div className="flex flex-col">
-                     <span className="text-base">Total</span>
-                     <span className="text-xs font-normal text-gray-500 italic mt-0.5">(Pay provider directly)</span>
+                     <span className="text-base">{t("Total")}</span>
+                     <span className="text-xs font-normal text-gray-500 italic mt-0.5">({t("Pay provider directly")})</span>
                   </div>
                   <span className="text-lg">{formatINR(service.price)}</span>
                 </div>

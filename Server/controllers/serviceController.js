@@ -108,9 +108,10 @@ const getAllServices = async (req, res) => {
 
     // Execute query
     let query = Service.find(filters)
+      .select("name description price duration category provider images image address createdAt")
       .populate("category", "name slug")
-      .populate("provider", "name email profileImage")
-      .populate("reviews");
+      .populate("provider", "name profileImage")
+      .populate("reviews", "rating service");
 
     const requestedLimit = Number.parseInt(limitParam, 10);
     if (Number.isFinite(requestedLimit) && requestedLimit > 0) {

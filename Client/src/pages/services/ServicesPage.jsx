@@ -4,9 +4,11 @@ import { useServices } from "../../hooks/useServices";
 import ServiceFilter from "../../features/services/components/ServiceFilter";
 import { MapPin, Clock, Filter, X, Star, ArrowLeft } from "lucide-react";
 import { formatINR } from "../../utils/formatCurrency";
+import { useLanguage } from "../../context/LanguageContext";
 
 const ServicesPage = () => {
   const [searchParams] = useSearchParams();
+  const { t } = useLanguage();
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const initialKeyword = searchParams.get("keyword") || "";
@@ -50,14 +52,14 @@ const ServicesPage = () => {
             to="/"
             className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-blue-600 mb-6 transition-colors"
           >
-            <ArrowLeft size={18} /> Back to Home
+            <ArrowLeft size={18} /> {t("Back to Home")}
           </Link>
 
-          <h1 className="text-3xl font-bold text-gray-900">Explore Services</h1>
+          <h1 className="text-3xl font-bold text-gray-900">{t("Explore Services")}</h1>
           <p className="mt-2 text-lg text-gray-600 max-w-2xl">
             {filters.keyword
-              ? `Showing results for "${filters.keyword}"`
-              : "Find the best professionals for your needs, from cleaning to repairs."}
+              ? <>{t("Showing results for")} "{filters.keyword}"</>
+              : t("Find the best professionals for your needs, from cleaning to repairs.")}
           </p>
         </div>
       </div>
@@ -70,7 +72,7 @@ const ServicesPage = () => {
             onClick={() => setShowMobileFilters(true)}
             className="w-full flex items-center justify-center gap-2 bg-white border border-gray-300 py-3 rounded-xl font-semibold shadow-sm text-gray-700 hover:bg-gray-50 transition"
           >
-            <Filter size={18} /> Show Filters
+            <Filter size={18} /> {t("Show Filters")}
           </button>
         </div>
 
@@ -82,7 +84,7 @@ const ServicesPage = () => {
             ${showMobileFilters ? "fixed inset-0 z-50 bg-white p-6 overflow-y-auto" : "hidden lg:block"}
           `}>
             <div className="flex justify-between items-center lg:hidden mb-6">
-              <span className="font-bold text-lg">Filters</span>
+              <span className="font-bold text-lg">{t("Filters")}</span>
               <button onClick={() => setShowMobileFilters(false)} className="p-2 bg-gray-100 rounded-full hover:bg-gray-200">
                 <X size={20} />
               </button>
@@ -107,23 +109,23 @@ const ServicesPage = () => {
               </div>
             ) : isError ? (
               <div className="text-center py-20 bg-red-50 rounded-2xl text-red-600 border border-red-100">
-                <p className="font-bold">Failed to load services.</p>
-                <button onClick={() => window.location.reload()} className="underline mt-2 hover:text-red-800">Try Again</button>
+                <p className="font-bold">{t("Failed to load services.")}</p>
+                <button onClick={() => window.location.reload()} className="underline mt-2 hover:text-red-800">{t("Try Again")}</button>
               </div>
             ) : services?.length === 0 ? (
               <div className="text-center py-20 bg-gray-50 rounded-3xl border border-dashed border-gray-200">
                 <div className="bg-white h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-gray-400">
                   <Filter size={32} />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900">No services found</h3>
+                <h3 className="text-xl font-bold text-gray-900">{t("No services found")}</h3>
                 <p className="mt-2 text-gray-500">
-                  We couldn't find any matches. <br /> Try adjusting your filters.
+                  {t("We couldn't find any matches.")} <br /> {t("Try adjusting your filters.")}
                 </p>
                 <button
                   onClick={() => setFilters({ keyword: "", category: "", minPrice: "", maxPrice: "", sort: "newest", lat: "", lng: "", radius: 50 })}
                   className="mt-6 px-6 py-2.5 bg-black text-white rounded-xl font-semibold hover:bg-gray-800 transition shadow-lg"
                 >
-                  Clear All Filters
+                  {t("Clear All Filters")}
                 </button>
               </div>
             ) : (
@@ -148,13 +150,13 @@ const ServicesPage = () => {
                     <div className="p-5 flex flex-col flex-grow">
                       <div className="flex items-start justify-between mb-3">
                         <span className="text-[10px] uppercase tracking-wider font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-md">
-                          {service.category?.name || "General"}
+                          {t(service.category?.name || "General")}
                         </span>
                         <div className="flex items-center gap-1 text-xs font-bold text-gray-700 bg-gray-100 px-2 py-1 rounded-md">
                           <Star size={12} className="fill-orange-400 text-orange-400" />
                           {service.reviews?.length > 0
                             ? (service.reviews.reduce((acc, rev) => acc + rev.rating, 0) / service.reviews.length).toFixed(1)
-                            : "New"}
+                            : t("New")}
                         </div>
                       </div>
 

@@ -18,9 +18,11 @@ import {
   AlertCircle
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { useLanguage } from "../../context/LanguageContext";
 
 const CreateServicePage = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const { user, updateUser } = useAuth();
 
   const {
@@ -50,7 +52,7 @@ const CreateServicePage = () => {
   const handleFileSelect = (e) => {
     const files = Array.from(e.target.files);
     if (files.length + selectedFiles.length > 5) {
-      toast.error("You can't add more than 5 images.");
+      toast.error(t("You can't add more than 5 images."));
       return;
     }
     const newFiles = [...selectedFiles, ...files];
@@ -70,7 +72,7 @@ const CreateServicePage = () => {
   // geocoading
   const verifyAddress = async () => {
     if (!currentAddress) {
-      setLocationMessage({ type: "error", text: "Please enter an address first." });
+      setLocationMessage({ type: "error", text: t("Please enter an address first.") });
       return;
     }
     setLocationLoading(true);
@@ -83,14 +85,14 @@ const CreateServicePage = () => {
       if (data && data.length > 0) {
         setCoordinates({ lat: data[0].lat, lng: data[0].lon });
         setVerifiedAddress(currentAddress);
-        setLocationMessage({ type: "success", text: "Location verified successfully!" });
+        setLocationMessage({ type: "success", text: t("Location verified successfully!") });
       } else {
         setCoordinates({ lat: null, lng: null });
         setVerifiedAddress("");
-        setLocationMessage({ type: "error", text: "Could not find coordinates for this address." });
+        setLocationMessage({ type: "error", text: t("Could not find coordinates for this address.") });
       }
     } catch (error) {
-      setLocationMessage({ type: "error", text: "Failed to verify address." });
+      setLocationMessage({ type: "error", text: t("Failed to verify address.") });
     } finally {
       setLocationLoading(false);
     }
@@ -98,7 +100,7 @@ const CreateServicePage = () => {
 
   const detectLocation = () => {
     if (!navigator.geolocation) {
-      setLocationMessage({ type: "error", text: "Geolocation is not supported by your browser." });
+      setLocationMessage({ type: "error", text: t("Geolocation is not supported by your browser.") });
       return;
     }
     setLocationLoading(true);
@@ -115,17 +117,17 @@ const CreateServicePage = () => {
           if (data && data.display_name) {
             setValue("address", data.display_name);
             setVerifiedAddress(data.display_name);
-            setLocationMessage({ type: "success", text: "Location updated to current position!" });
+            setLocationMessage({ type: "success", text: t("Location updated to current position!") });
           }
         } catch (error) {
-          setLocationMessage({ type: "error", text: "Got coordinates, but failed to fetch street name." });
+          setLocationMessage({ type: "error", text: t("Got coordinates, but failed to fetch street name.") });
         } finally {
           setLocationLoading(false);
         }
       },
       (error) => {
         setLocationLoading(false);
-        setLocationMessage({ type: "error", text: "Please allow location permissions." });
+        setLocationMessage({ type: "error", text: t("Please allow location permissions.") });
       }
     );
   };
@@ -134,22 +136,22 @@ const CreateServicePage = () => {
     setPhoneError("");
 
     if (isCategoriesError || categories.length === 0) {
-      toast.error("No service categories are available. Please ask an admin to seed categories.");
+      toast.error(t("No service categories are available. Please ask an admin to seed categories."));
       return;
     }
 
     if (needsPhoneInput && (!phoneNumber || phoneNumber.trim().length < 8)) {
-      setPhoneError("A valid mobile number is required so customers can contact you.");
+      setPhoneError(t("A valid mobile number is required so customers can contact you."));
       return;
     }
 
     if (selectedFiles.length === 0) {
-      toast.error("Please upload at least one image.");
+      toast.error(t("Please upload at least one image."));
       return;
     }
 
     if (!coordinates.lat || !coordinates.lng || currentAddress !== verifiedAddress) {
-      setLocationMessage({ type: "error", text: "Address changed! You must verify your location before saving." });
+      setLocationMessage({ type: "error", text: t("Address changed! You must verify your location before saving.") });
       return;
     }
 
@@ -175,11 +177,11 @@ const CreateServicePage = () => {
         if (needsPhoneInput && phoneNumber) {
           updateUser({ ...user, phoneNumber });
         }
-        toast.success("Service published successfully!");
+        toast.success(t("Service published successfully!"));
         navigate("/dashboard/services");
       },
       onError: (error) => {
-        toast.error(error.response?.data?.message || "Failed to create service.");
+        toast.error(t(error.response?.data?.message || "Failed to create service."));
       }
     });
   };
@@ -187,15 +189,15 @@ const CreateServicePage = () => {
   if (user?.role !== "provider" && user?.role !== "admin") {
     return (
       <div className="mx-auto max-w-2xl rounded-2xl border border-blue-100 bg-blue-50 p-8 text-center">
-        <h1 className="text-2xl font-bold text-gray-900">Provider access required</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t("Provider access required")}</h1>
         <p className="mt-2 text-gray-600">
-          Your account is currently set up as a customer. Enable provider access in Settings before posting a service.
+          {t("Your account is currently set up as a customer. Enable provider access in Settings before posting a service.")}
         </p>
         <Link
           to="/dashboard/settings"
           className="mt-6 inline-flex rounded-xl bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700"
         >
-          Go to Settings
+          {t("Go to Settings")}
         </Link>
       </div>
     );
@@ -212,8 +214,8 @@ const CreateServicePage = () => {
           <ChevronLeft className="h-6 w-6 text-gray-600" />
         </button>
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Create New Service</h1>
-          <p className="text-gray-500 mt-2 text-lg">Offer a new service to your community.</p>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">{t("Create New Service")}</h1>
+          <p className="text-gray-500 mt-2 text-lg">{t("Offer a new service to your community.")}</p>
         </div>
       </div>
 
@@ -223,7 +225,7 @@ const CreateServicePage = () => {
 
           <div className="lg:col-span-1 space-y-8 lg:sticky lg:top-24">
             <div>
-              <label className="block text-sm font-bold text-gray-900 mb-2">Upload Images</label>
+              <label className="block text-sm font-bold text-gray-900 mb-2">{t("Upload Images")}</label>
 
               <div className={`
                 border-2 border-dashed rounded-2xl p-6 text-center transition-all duration-200
@@ -242,8 +244,8 @@ const CreateServicePage = () => {
                   <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm text-blue-600 ring-4 ring-blue-50">
                     <UploadCloud size={24} />
                   </div>
-                  <span className="text-sm font-bold text-gray-900 block">Click to upload</span>
-                  <span className="text-xs text-gray-500 mt-1 block">Up to 10 images (Max 5MB each)</span>
+                  <span className="text-sm font-bold text-gray-900 block">{t("Click to upload")}</span>
+                  <span className="text-xs text-gray-500 mt-1 block">{t("Up to 10 images (Max 5MB each)")}</span>
                 </label>
               </div>
 
@@ -251,7 +253,7 @@ const CreateServicePage = () => {
                 <div className="grid grid-cols-2 gap-3 mt-4">
                   {previews.map((src, index) => (
                     <div key={index} className="relative group aspect-square rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-                      <img src={src} alt="Preview" className="w-full h-full object-cover" />
+                      <img src={src} alt={t("Preview")} className="w-full h-full object-cover" />
                       <button
                         type="button"
                         onClick={() => removeImage(index)}
@@ -269,51 +271,51 @@ const CreateServicePage = () => {
           <div className="lg:col-span-2 bg-white p-8 rounded-3xl border border-gray-200 shadow-sm space-y-8">
 
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-gray-900">Service Title</label>
+              <label className="block text-sm font-bold text-gray-900">{t("Service Title")}</label>
               <input
-                {...register("name", { required: "Title is required" })}
+                {...register("name", { required: t("Title is required") })}
                 type="text"
-                placeholder="e.g. Professional Deep Cleaning"
+                placeholder={t("e.g. Professional Deep Cleaning")}
                 className="w-full px-4 py-3 rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none bg-gray-50/30 focus:bg-white"
               />
               {errors.name && <span className="text-red-500 text-xs font-medium">{errors.name.message}</span>}
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-gray-900">Category</label>
+              <label className="block text-sm font-bold text-gray-900">{t("Category")}</label>
               <div className="relative">
                 <select
-                  {...register("category", { required: "Category is required" })}
+                  {...register("category", { required: t("Category is required") })}
                   disabled={isCategoriesLoading || isCategoriesError || categories.length === 0}
                   className="w-full px-4 py-3 rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none bg-gray-50/30 focus:bg-white appearance-none"
                 >
                   <option value="">
-                    {isCategoriesLoading ? "Loading categories..." : "Select a category..."}
+                    {isCategoriesLoading ? t("Loading categories...") : t("Select a category...")}
                   </option>
                   {categories.map((cat) => (
-                    <option key={cat._id} value={cat._id}>{cat.name}</option>
+                    <option key={cat._id} value={cat._id}>{t(cat.name)}</option>
                   ))}
                 </select>
               </div>
               {isCategoriesError && (
-                <p className="text-sm text-red-600">Could not load categories. Please refresh and try again.</p>
+                <p className="text-sm text-red-600">{t("Could not load categories. Please refresh and try again.")}</p>
               )}
               {!isCategoriesLoading && !isCategoriesError && categories.length === 0 && (
                 <p className="text-sm text-red-600">
-                  No categories are configured yet. An admin must run the category seed command before services can be posted.
+                  {t("No categories are configured yet. An admin must run the category seed command before services can be posted.")}
                 </p>
               )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="block text-sm font-bold text-gray-900">Price (₹)</label>
+                <label className="block text-sm font-bold text-gray-900">{t("Price (₹)")}</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <IndianRupee className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
                   </div>
                   <input
-                    {...register("price", { required: "Price is required", min: 1 })}
+                    {...register("price", { required: t("Price is required"), min: 1 })}
                     type="number"
                     placeholder="999"
                     className="w-full pl-11 pr-4 py-3 rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none bg-gray-50/30 focus:bg-white"
@@ -322,13 +324,13 @@ const CreateServicePage = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="block text-sm font-bold text-gray-900">Duration (mins)</label>
+                <label className="block text-sm font-bold text-gray-900">{t("Duration (mins)")}</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <Clock className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
                   </div>
                   <input
-                    {...register("duration", { required: "Duration is required" })}
+                    {...register("duration", { required: t("Duration is required") })}
                     type="number"
                     placeholder="60"
                     className="w-full pl-11 pr-4 py-3 rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none bg-gray-50/30 focus:bg-white"
@@ -338,16 +340,16 @@ const CreateServicePage = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-gray-900">Service Location</label>
+              <label className="block text-sm font-bold text-gray-900">{t("Service Location")}</label>
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1 group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <MapPin className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
                   </div>
                   <input
-                    {...register("address", { required: "Address is required" })}
+                    {...register("address", { required: t("Address is required") })}
                     type="text"
-                    placeholder="e.g. MG Road, Bengaluru"
+                    placeholder={t("e.g. MG Road, Bengaluru")}
                     className="w-full pl-11 pr-4 py-3 rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none bg-gray-50/30 focus:bg-white"
                   />
                 </div>
@@ -358,7 +360,7 @@ const CreateServicePage = () => {
                   disabled={locationLoading}
                   className="px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-colors whitespace-nowrap"
                 >
-                  Verify
+                  {t("Verify")}
                 </button>
 
                 <button
@@ -368,11 +370,11 @@ const CreateServicePage = () => {
                   className="px-4 py-3 bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold rounded-xl flex items-center gap-2 transition-colors whitespace-nowrap"
                 >
                   <Navigation size={18} />
-                  Detect
+                  {t("Detect")}
                 </button>
               </div>
 
-              {locationLoading && <p className="text-sm text-blue-500 flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Processing location...</p>}
+              {locationLoading && <p className="text-sm text-blue-500 flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> {t("Processing location...")}</p>}
               {locationMessage.text && (
                 <p className={`text-sm font-medium ${locationMessage.type === 'success' ? 'text-green-600' : 'text-red-500'}`}>
                   {locationMessage.text}
@@ -382,12 +384,12 @@ const CreateServicePage = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-bold text-gray-900">Description</label>
+              <label className="block text-sm font-bold text-gray-900">{t("Description")}</label>
               <div className="relative">
                 <textarea
-                  {...register("description", { required: "Description is required" })}
+                  {...register("description", { required: t("Description is required") })}
                   rows={6}
-                  placeholder="Detail what is included in your service..."
+                  placeholder={t("Detail what is included in your service...")}
                   className="w-full px-4 py-3 rounded-xl border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none bg-gray-50/30 focus:bg-white resize-y"
                 />
                 <AlignLeft className="absolute top-4 right-4 h-5 w-5 text-gray-300 pointer-events-none" />
@@ -399,7 +401,7 @@ const CreateServicePage = () => {
                 <div className="flex items-start gap-2 text-blue-800">
                   <AlertCircle size={18} className="shrink-0 mt-0.5" />
                   <p className="text-sm font-medium leading-relaxed">
-                    Provider Contact Required: We need your mobile number so customers can call you after booking.
+                    {t("Provider Contact Required: We need your mobile number so customers can call you after booking.")}
                   </p>
                 </div>
 
@@ -423,7 +425,7 @@ const CreateServicePage = () => {
                 onClick={() => navigate("/dashboard/services")}
                 className="px-6 py-3 rounded-xl text-gray-600 font-bold hover:bg-gray-50 transition-colors"
               >
-                Cancel
+                {t("Cancel")}
               </button>
               <button
                 type="submit"
@@ -432,10 +434,10 @@ const CreateServicePage = () => {
               >
                 {createServiceMutation.isPending ? (
                   <>
-                    <Loader2 className="animate-spin h-5 w-5" /> Publishing...
+                    <Loader2 className="animate-spin h-5 w-5" /> {t("Publishing...")}
                   </>
                 ) : (
-                  "Publish Service"
+                  t("Publish Service")
                 )}
               </button>
             </div>

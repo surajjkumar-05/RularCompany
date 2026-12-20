@@ -5,9 +5,11 @@ import { useBecomeProvider } from "../../hooks/useBecomeProvider";
 import { User, Mail, Lock, Camera, Save, Loader2, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
+import { useLanguage } from "../../context/LanguageContext";
 
 const SettingsPage = () => {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const updateProfileMutation = useUpdateProfile();
   const becomeProviderMutation = useBecomeProvider();
 
@@ -54,12 +56,12 @@ const SettingsPage = () => {
     }
     updateProfileMutation.mutate(formData, {
       onSuccess: () => {
-        toast.success("Profile updated successfully!");
+        toast.success(t("Profile updated successfully!"));
         setSelectedFile(null);
         reset({ ...data, currentPassword: "", password: "" }); 
       },
       onError: (error) => {
-        toast.error(error.response?.data?.message || "Failed to update profile");
+        toast.error(t(error.response?.data?.message || "Failed to update profile"));
       }
     });
   };
@@ -68,26 +70,26 @@ const SettingsPage = () => {
     <div className="max-w-4xl mx-auto pb-20">
 
       <div className="mb-10">
-        <h1 className="text-3xl font-bold text-gray-900">Account Settings</h1>
-        <p className="text-gray-500 mt-2">Manage your profile and security preferences.</p>
+        <h1 className="text-3xl font-bold text-gray-900">{t("Account Settings")}</h1>
+        <p className="text-gray-500 mt-2">{t("Manage your profile and security preferences.")}</p>
       </div>
 
       {user?.role === "user" && (
         <div className="mb-8 rounded-2xl border border-blue-100 bg-blue-50 p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-bold text-gray-900">Want to offer services?</h2>
-            <p className="mt-1 text-sm text-gray-600">Enable provider access to publish and manage your services.</p>
+            <h2 className="font-bold text-gray-900">{t("Want to offer services?")}</h2>
+            <p className="mt-1 text-sm text-gray-600">{t("Enable provider access to publish and manage your services.")}</p>
           </div>
           <button
             type="button"
             onClick={() => becomeProviderMutation.mutate(undefined, {
-              onSuccess: () => toast.success("Provider access enabled. You can now post services."),
-              onError: (error) => toast.error(error.response?.data?.message || "Could not enable provider access."),
+              onSuccess: () => toast.success(t("Provider access enabled. You can now post services.")),
+              onError: (error) => toast.error(t(error.response?.data?.message || "Could not enable provider access.")),
             })}
             disabled={becomeProviderMutation.isPending}
             className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {becomeProviderMutation.isPending ? "Enabling..." : "Become a Provider"}
+            {becomeProviderMutation.isPending ? t("Enabling...") : t("Become a Provider")}
           </button>
         </div>
       )}
@@ -100,7 +102,7 @@ const SettingsPage = () => {
             <div className="relative inline-block mb-4 group">
               <div className="h-32 w-32 rounded-full overflow-hidden border-4 border-white shadow-lg bg-gray-100 mx-auto">
                 {preview ? (
-                  <img src={preview} alt="Profile" className="h-full w-full object-cover" />
+                  <img src={preview} alt={t("Profile")} className="h-full w-full object-cover" />
                 ) : (
                   <div className="h-full w-full flex items-center justify-center text-gray-400 bg-gray-50">
                     <User size={48} />
@@ -124,10 +126,10 @@ const SettingsPage = () => {
             </div>
 
             <h2 className="text-xl font-bold text-gray-900">{user?.name}</h2>
-            <p className="text-sm text-gray-500 mb-4 capitalize">{user?.role}</p>
+            <p className="text-sm text-gray-500 mb-4 capitalize">{t(user?.role)}</p>
 
             <div className="text-xs text-gray-400 bg-gray-50 py-2 px-4 rounded-full inline-block">
-              Member since {user?.createdAt ? new Date(user.createdAt).getFullYear() : '2024'}
+              {t("Member since")} {user?.createdAt ? new Date(user.createdAt).getFullYear() : '2024'}
             </div>
           </div>
         </div>
@@ -137,11 +139,11 @@ const SettingsPage = () => {
 
             <div className="p-8 space-y-6">
               <h3 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-4">
-                Profile Details
+                {t("Profile Details")}
               </h3>
 
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Full Name</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">{t("Full Name")}</label>
                 <div className="relative">
                   <User className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
                   <input
@@ -153,14 +155,14 @@ const SettingsPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Mobile Number</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">{t("Mobile Number")}</label>
                 <div className="relative">
                   <Phone className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
                   <input
                     {...register("phoneNumber", {
                       pattern: {
                         value: /^[0-9+\-\s()]*$/,
-                        message: "Invalid phone number format"
+                        message: t("Invalid phone number format")
                       }
                     })}
                     type="tel"
@@ -172,7 +174,7 @@ const SettingsPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Email Address</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">{t("Email Address")}</label>
                 <div className="relative opacity-60 cursor-not-allowed">
                   <Mail className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
                   <input
@@ -182,33 +184,33 @@ const SettingsPage = () => {
                     className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-100 text-gray-500"
                   />
                 </div>
-                <p className="text-xs text-gray-400 mt-1.5 ml-1">Email cannot be changed.</p>
+                <p className="text-xs text-gray-400 mt-1.5 ml-1">{t("Email cannot be changed.")}</p>
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Bio / About Me</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">{t("Bio / About Me")}</label>
                 <textarea
                   {...register("bio")}
                   rows={4}
-                  placeholder="Tell clients about your experience..."
+                  placeholder={t("Tell clients about your experience...")}
                   className="w-full p-4 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-gray-50 focus:bg-white resize-y"
                 />
               </div>
 
               <h3 className="text-lg font-bold text-gray-900 border-b border-gray-100 pb-4 pt-4">
-                Security
+                {t("Security")}
               </h3>
 
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Current Password</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">{t("Current Password")}</label>
                 <div className="relative">
                   <Lock className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
                   <input
                     {...register("currentPassword", { 
-                      required: newPasswordValue ? "Current password is required to set a new one" : false 
+                      required: newPasswordValue ? t("Current password is required to set a new one") : false 
                     })}
                     type="password"
-                    placeholder="Enter current password if changing it"
+                    placeholder={t("Enter current password if changing it")}
                     className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-gray-50 focus:bg-white"
                   />
                 </div>
@@ -216,15 +218,15 @@ const SettingsPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">New Password</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">{t("New Password")}</label>
                 <div className="relative">
                   <Lock className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
                   <input
                     {...register("password", { 
-                      minLength: { value: 6, message: "Min 6 chars" } 
+                      minLength: { value: 6, message: t("Min 6 chars") } 
                     })}
                     type="password"
-                    placeholder="Leave blank to keep current password"
+                    placeholder={t("Leave blank to keep current password")}
                     className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-gray-50 focus:bg-white"
                   />
                 </div>
@@ -240,11 +242,11 @@ const SettingsPage = () => {
               >
                 {updateProfileMutation.isPending ? (
                   <>
-                    <Loader2 className="animate-spin" size={18} /> Saving...
+                    <Loader2 className="animate-spin" size={18} /> {t("Saving...")}
                   </>
                 ) : (
                   <>
-                    <Save size={18} /> Save Changes
+                    <Save size={18} /> {t("Save Changes")}
                   </>
                 )}
               </button>
